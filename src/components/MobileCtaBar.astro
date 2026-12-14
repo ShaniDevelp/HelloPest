@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '../config';
+import { useI18n } from '../i18n';
+const { t } = useI18n(Astro.url);
+---
+<div class="fixed inset-x-3 bottom-3 z-50 grid grid-cols-[1fr_1.4fr] gap-2 rounded-full bg-ink-900/95 p-1.5 shadow-2xl shadow-ink/30 backdrop-blur md:hidden">
+  <a href={site.phoneHref} data-loc="mobile_bar" class="flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold text-white">
+    <Icon name="phone" class="h-4 w-4 text-blue" /> {t.cta.call}
+  </a>
+  <a href={whatsappLink(t.waDefault)} data-loc="mobile_bar" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-full bg-whatsapp py-3 text-sm font-semibold text-ink-900">
+    <Icon name="whatsapp" class="h-4 w-4" /> {t.cta.whatsappUs}
+  </a>
+</div>

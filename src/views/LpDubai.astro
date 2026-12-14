@@ -1,0 +1,60 @@
+---
+// Google Ads landing page: noindex, no navigation, one goal (call / WhatsApp / form).
+// Duplicate per ad group (e.g. bed bugs) and match the H1 to the ad headline.
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import StatsBand from '../components/StatsBand.astro';
+import Steps from '../components/Steps.astro';
+import Reviews from '../components/Reviews.astro';
+import BigCta from '../components/BigCta.astro';
+import { site, whatsappLink } from '../config';
+import { useI18n } from '../i18n';
+
+const { t, c } = useI18n(Astro.url);
+const l = t.lp;
+---
+<Base title={l.title} description={l.description} noindex minimal>
+  <section class="relative overflow-hidden">
+    <div data-parallax="-20" class="pointer-events-none absolute -top-32 -start-[10%] h-[380px] w-[380px] rounded-full bg-blue/20 blur-[90px]"></div>
+    <div class="wrap relative grid items-center gap-12 pt-8 pb-16 md:pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:pb-24">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-sun px-4 py-1.5 text-sm font-semibold text-ink">
+          <span class="h-2 w-2 animate-pulse rounded-full bg-ink"></span> {l.badge}
+        </p>
+        <h1 data-split="hero" class="display-xl mt-6">{l.h1a} <span class="text-blue">{l.h1b}</span></h1>
+        <ul data-reveal class="mt-8 grid gap-3 text-lg sm:grid-cols-2">
+          {l.bullets.map((b) => (
+            <li class="flex items-center gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue text-white"><Icon name="check" class="h-3.5 w-3.5" /></span>{b}</li>
+          ))}
+        </ul>
+        <div data-reveal class="mt-10 flex flex-wrap gap-3">
+          <a href={site.phoneHref} data-loc="lp_hero" data-magnetic class="btn-ink !px-7 !py-4 text-base"><Icon name="phone" class="h-5 w-5" /> {l.call} <span dir="ltr">{site.phoneDisplay}</span></a>
+          <a href={whatsappLink(l.wa)} data-loc="lp_hero" target="_blank" rel="noopener" data-magnetic class="btn-wa !px-7 !py-4 text-base"><Icon name="whatsapp" class="h-5 w-5" /> {t.cta.whatsappUs}</a>
+        </div>
+      </div>
+      <QuoteForm heading={l.form} id="lp-quote" />
+    </div>
+  </section>
+
+  <StatsBand />
+
+  <section class="py-20 md:py-24">
+    <div class="wrap">
+      <h2 data-split class="display-lg">{l.pricesTitle}</h2>
+      <ul class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {c.services.map((s) => (
+          <li data-reveal class="flex items-center justify-between gap-4 rounded-[1.5rem] bg-white p-6">
+            <span class="font-display text-xl font-bold">{s.name}</span>
+            <span class="shrink-0 text-sm text-ink-600">{t.from} <strong class="font-display text-xl text-ink">{t.aed(s.priceFrom)}</strong></span>
+          </li>
+        ))}
+      </ul>
+      <a href="#lp-quote" class="btn-blue mt-10 !px-8 !py-4 text-base">{l.quoteCta} <Icon name="arrow" class="h-5 w-5" /></a>
+    </div>
+  </section>
+
+  <Steps />
+  <Reviews />
+  <BigCta heading={l.ctaTitle} />
+</Base>

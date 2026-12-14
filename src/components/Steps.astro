@@ -1,0 +1,27 @@
+---
+import { useI18n } from '../i18n';
+const { t } = useI18n(Astro.url);
+
+interface Props { heading?: string; steps?: { title: string; text?: string }[] }
+const { heading = t.steps.heading, steps = t.steps.items } = Astro.props;
+---
+<section class="bg-paper py-20 md:py-28">
+  <div class="wrap">
+    <p class="kicker">{t.steps.kicker}</p>
+    <h2 data-split class="display-lg mt-5 max-w-3xl">{heading}</h2>
+
+    <div class="relative mt-16">
+      <div class="absolute inset-x-0 top-6 hidden h-px bg-ink/10 md:block"></div>
+      <div data-line class="absolute inset-x-0 top-6 hidden h-[2px] -translate-y-[0.5px] bg-blue md:block"></div>
+      <ol class="grid gap-12 md:gap-10 md:[grid-template-columns:var(--cols)]" style={`--cols:repeat(${steps.length},minmax(0,1fr))`}>
+        {steps.map((s, i) => (
+          <li data-reveal class="relative">
+            <span class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink bg-paper font-display text-lg font-bold">{i + 1}</span>
+            <h3 class:list={['mt-6 font-display font-bold', s.text ? 'text-2xl' : 'max-w-[16ch] text-xl leading-snug']}>{s.title}</h3>
+            {s.text && <p class="mt-3 max-w-xs text-[16px] leading-relaxed text-ink-600">{s.text}</p>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

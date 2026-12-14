@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import StatsBand from '../components/StatsBand.astro';
+import PestPicker from '../components/PestPicker.astro';
+import BigCta from '../components/BigCta.astro';
+import { breadcrumbSchema } from '../lib/schema';
+import { useI18n } from '../i18n';
+
+const { t, c, path } = useI18n(Astro.url);
+const p = t.servicesPage;
+---
+<Base title={p.title} description={p.description} schema={[breadcrumbSchema([{ name: t.nav.home, path: path('/') }, { name: t.nav.services, path: path('/services') }])]}>
+  <PageHero kicker={p.kicker} title={p.h1} lead={p.lead} crumbs={[{ name: t.nav.home, href: path('/') }, { name: t.nav.services }]} />
+  <section class="pb-20 md:pb-28">
+    <div class="wrap"><ServiceRows items={c.services} /></div>
+  </section>
+  <StatsBand />
+  <PestPicker />
+  <BigCta heading={p.ctaTitle} sub={p.ctaSub} />
+</Base>

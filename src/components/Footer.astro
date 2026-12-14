@@ -1,0 +1,65 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '../config';
+import { useI18n } from '../i18n';
+
+interface Props { minimal?: boolean }
+const { minimal = false } = Astro.props;
+const { t, c, path } = useI18n(Astro.url);
+const year = new Date().getFullYear();
+---
+<footer class="bg-ink-900 text-white">
+  {!minimal && (
+    <div class="wrap pt-20 pb-12">
+      <div class="flex flex-col justify-between gap-10 border-b border-white/10 pb-14 md:flex-row md:items-end">
+        <div>
+          <BrandLogo variant="hi" on="dark" class="text-[56px]" />
+          <p class="mt-6 max-w-sm text-white/60">{t.footer.blurb}</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href={whatsappLink(t.waDefault)} data-loc="footer" target="_blank" rel="noopener" class="btn-wa"><Icon name="whatsapp" class="h-4 w-4" /> {t.cta.whatsappUs}</a>
+          <a href={site.phoneHref} data-loc="footer" class="btn border border-white/20 text-white hover:border-white/50"><Icon name="phone" class="h-4 w-4" /> <span dir="ltr">{site.phoneDisplay}</span></a>
+        </div>
+      </div>
+
+      <div class="grid gap-10 pt-12 sm:grid-cols-2 md:grid-cols-4">
+        <div>
+          <p class="text-sm font-semibold text-white/40">{t.footer.services}</p>
+          <ul class="mt-4 space-y-2.5">
+            {c.services.map((s) => <li><a href={path(`/services/${s.slug}`)} class="text-white/80 transition hover:text-blue">{s.name}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-white/40">{t.footer.areas}</p>
+          <ul class="mt-4 space-y-2.5 text-white/80">
+            {c.areas.map((a) => <li>{a.label}</li>)}
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-white/40">{t.footer.company}</p>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href={path('/about')} class="text-white/80 transition hover:text-blue">{t.nav.about}</a></li>
+            <li><a href={path('/contact')} class="text-white/80 transition hover:text-blue">{t.nav.contact}</a></li>
+            <li><a href={path('/services')} class="text-white/80 transition hover:text-blue">{t.nav.allServices}</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold text-white/40">{t.footer.visit}</p>
+          <ul class="mt-4 space-y-2.5 text-white/80">
+            <li>{t.footer.street}</li>
+            <li>{t.footer.city}</li>
+            <li>{t.hours}</li>
+            <li><a href={`mailto:${site.email}`} class="transition hover:text-blue">{site.email}</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  )}
+  <div class="border-t border-white/10">
+    <div class="wrap flex flex-col gap-2 py-6 text-xs text-white/40 md:flex-row md:justify-between">
+      <p>© {year} {site.name}. {t.footer.rights}</p>
+      <p>{t.footer.legal}</p>
+    </div>
+  </div>
+</footer>

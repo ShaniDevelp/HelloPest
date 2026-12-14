@@ -1,0 +1,23 @@
+---
+interface Props { kicker: string; title: string; lead?: string; crumbs?: { name: string; href?: string }[] }
+const { kicker, title, lead, crumbs } = Astro.props;
+---
+<section class="relative overflow-hidden">
+  <div data-parallax="-20" class="pointer-events-none absolute -top-32 right-[-8%] h-[380px] w-[380px] rounded-full bg-blue/20 blur-[90px]"></div>
+  <div class="wrap relative pt-12 pb-16 md:pt-20 md:pb-24">
+    {crumbs && (
+      <nav class="mb-8 flex flex-wrap items-center gap-2 text-sm text-ink-600" aria-label="Breadcrumb">
+        {crumbs.map((c, i) => (
+          <>
+            {i > 0 && <span class="text-ink/30">/</span>}
+            {c.href ? <a href={c.href} class="transition hover:text-ink">{c.name}</a> : <span class="text-ink">{c.name}</span>}
+          </>
+        ))}
+      </nav>
+    )}
+    <p class="kicker">{kicker}</p>
+    <h1 data-split="hero" class="display-xl mt-6 max-w-5xl">{title}</h1>
+    {lead && <p data-reveal class="mt-8 max-w-2xl text-lg leading-relaxed text-ink-600 md:text-xl">{lead}</p>}
+    <slot />
+  </div>
+</section>

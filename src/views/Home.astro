@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import HeroChat from '../components/HeroChat.astro';
+import StatsBand from '../components/StatsBand.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import PestPicker from '../components/PestPicker.astro';
+import Steps from '../components/Steps.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import BigCta from '../components/BigCta.astro';
+import { site, whatsappLink } from '../config';
+import { faqSchema } from '../lib/schema';
+import { useI18n, hreflang } from '../i18n';
+
+const { lang, t, c, path } = useI18n(Astro.url);
+const h = t.home;
+const icons = ['shield', 'leaf', 'clock'] as const;
+---
+<Base title={h.title} description={h.description} schema={[faqSchema(c.homeFaqs, hreflang[lang])]}>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="wrap grid items-center gap-14 pt-10 pb-20 md:pt-16 lg:grid-cols-[1.25fr_1fr] lg:gap-10 lg:pb-28">
+      <div>
+        <p class="kicker">{t.dmLicensed}</p>
+        <h1 class="mt-6">
+          <span class="block font-sans text-lg font-semibold tracking-normal text-ink-600 md:text-xl">{h.h1Small}</span>
+          <span data-split="hero" class="display-xl mt-3 block">
+            {h.h1a}
+            <span class="relative inline-block whitespace-nowrap text-blue">{h.h1b}<svg class="absolute -bottom-[0.12em] start-0 h-[0.22em] w-full overflow-visible" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path data-draw d="M3 14 C 60 4, 120 4, 170 11 S 260 18, 297 6" fill="none" stroke="#FFD166" stroke-width="7" stroke-linecap="round" /></svg></span>
+          </span>
+        </h1>
+        <p data-reveal class="mt-8 max-w-[34rem] text-lg leading-relaxed text-ink-600 md:text-xl">{h.lead}</p>
+        <div data-reveal class="mt-10 flex flex-wrap items-center gap-3">
+          <a href={whatsappLink(t.waDefault)} data-loc="hero" target="_blank" rel="noopener" data-magnetic class="btn-wa !px-7 !py-4 text-base"><Icon name="whatsapp" class="h-5 w-5" /> {t.cta.bookWhatsapp}</a>
+          <a href={site.phoneHref} data-loc="hero" data-magnetic class="btn-ghost !px-7 !py-4 text-base"><Icon name="phone" class="h-5 w-5" /> <span dir="ltr">{site.phoneDisplay}</span></a>
+        </div>
+        <div data-reveal class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[15px] text-ink-600">
+          <span class="flex items-center gap-2"><span class="flex text-sun">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span><strong class="text-ink">{site.googleRating}</strong> Google</span>
+          <span set:html={h.fromPrice} class="[&_strong]:text-ink" />
+          <span>{t.hoursShort}</span>
+        </div>
+      </div>
+      <HeroChat />
+    </div>
+  </section>
+
+  <StatsBand />
+
+  <!-- SERVICES -->
+  <section class="py-20 md:py-28">
+    <div class="wrap">
+      <div class="grid gap-6 md:grid-cols-[1.3fr_1fr] md:items-end">
+        <div>
+          <p class="kicker">{h.servicesKicker}</p>
+          <h2 data-split class="display-lg mt-5">{h.servicesTitle}</h2>
+        </div>
+        <p data-reveal class="max-w-md text-lg text-ink-600 md:justify-self-end">{h.servicesLead}</p>
+      </div>
+      <div class="mt-14"><ServiceRows items={c.services} /></div>
+    </div>
+  </section>
+
+  <PestPicker />
+
+  <!-- PROMISES -->
+  <section class="py-20 md:py-28">
+    <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+      <div>
+        <p class="kicker">{h.whyKicker}</p>
+        <h2 data-split class="display-lg mt-5">{h.whyTitle}</h2>
+        <p data-reveal class="mt-6 max-w-md text-lg text-ink-600">{h.whyLead}</p>
+        <a data-reveal href={path('/about')} class="mt-8 inline-flex items-center gap-2 font-semibold text-ink underline decoration-blue decoration-2 underline-offset-[6px] transition hover:gap-3">{h.more} <Icon name="arrow" class="h-4 w-4" /></a>
+      </div>
+      <ul class="grid gap-4">
+        {h.promises.map((p, i) => (
+          <li data-reveal class:list={['flex gap-6 rounded-[1.75rem] p-7 md:p-8', i === 1 ? 'bg-ink text-white' : 'bg-white']}>
+            <span class:list={['flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl', i === 1 ? 'bg-blue text-white' : 'bg-blue-50 text-blue']}>
+              <Icon name={icons[i]} class="h-6 w-6" />
+            </span>
+            <div>
+              <h3 class:list={['font-display text-2xl font-bold', i === 1 && '!text-white']}>{p.title}</h3>
+              <p class:list={['mt-2 text-[16px] leading-relaxed', i === 1 ? 'text-white/70' : 'text-ink-600']}>{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Steps />
+  <Reviews />
+  <Faq items={c.homeFaqs} />
+  <BigCta />
+</Base>

@@ -1,0 +1,144 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/figtree';
+import '@fontsource/fredoka/600.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+import '@fontsource-variable/noto-kufi-arabic';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCtaBar from '../components/MobileCtaBar.astro';
+import { site } from '../config';
+import { areaNamesEn } from '../i18n/content';
+import { useI18n, neutralPath, localePath, hreflang, langs, cleanPath } from '../i18n';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** Landing-page mode: no nav links, no footer menu — one goal only. */
+  minimal?: boolean;
+  schema?: Record<string, unknown>[];
+}
+
+const { title, description, noindex = false, minimal = false, schema = [] } = Astro.props;
+const { lang, dir } = useI18n(Astro.url);
+const canonical = new URL(cleanPath(Astro.url.pathname), Astro.site).href;
+const neutral = neutralPath(Astro.url.pathname);
+const alternates = langs.map((l) => ({ hreflang: hreflang[l], href: new URL(localePath(l, neutral), Astro.site).href }));
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  url: site.url,
+  telephone: site.phoneHref.replace('tel:', ''),
+  email: site.email,
+  image: `${site.url}/og.jpg`,
+  logo: `${site.url}/favicon.svg`,
+  priceRange: 'AED 149 – AED 999',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    addressCountry: site.address.country,
+  },
+  geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
+  areaServed: areaNamesEn.map((name) => ({ '@type': 'City', name })),
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: site.openingHoursSpec.days,
+    opens: site.openingHoursSpec.opens,
+    closes: site.openingHoursSpec.closes,
+  },
+};
+
+const jsonLd = [localBusiness, ...schema];
+---
+<!doctype html>
+<html lang={hreflang[lang]} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex, nofollow" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+        <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+      </>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f7f6f2" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${site.url}/og.jpg`} />
+    <meta property="og:locale" content={lang === 'ar' ? 'ar_AE' : 'en_AE'} />
+    <meta property="og:locale:alternate" content={lang === 'ar' ? 'en_AE' : 'ar_AE'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    <!-- Consent Mode v2 defaults (must run before GTM). TODO: consent banner that calls gtag('consent','update',…). -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied', region: ['EU', 'GB', 'CH'], wait_for_update: 500 });
+    </script>
+
+    {site.gtmId && (
+      <script is:inline define:vars={{ id: site.gtmId }}>
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer',id);
+      </script>
+    )}
+
+    <!-- Attribution: keep gclid / UTM params 90 days so leads can be imported back into Google Ads. -->
+    <script is:inline>
+      (function () {
+        try {
+          var p = new URLSearchParams(location.search);
+          var keys = ['gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term'];
+          var found = {};
+          keys.forEach(function (k) { if (p.get(k)) found[k] = p.get(k); });
+          if (Object.keys(found).length) {
+            found.landing = location.pathname;
+            localStorage.setItem('attr', JSON.stringify({ v: found, exp: Date.now() + 90 * 864e5 }));
+          }
+        } catch (e) {}
+      })();
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('tel:') === 0) dataLayer.push({ event: 'click_call', link_location: a.dataset.loc || 'unknown' });
+        if (href.indexOf('wa.me') > -1) dataLayer.push({ event: 'click_whatsapp', link_location: a.dataset.loc || 'unknown' });
+      });
+    </script>
+  </head>
+  <body class="min-h-screen pb-[68px] md:pb-0">
+    {site.gtmId && (
+      <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${site.gtmId}`} height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    )}
+    <Header minimal={minimal} />
+    <main>
+      <slot />
+    </main>
+    <Footer minimal={minimal} />
+    <MobileCtaBar />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

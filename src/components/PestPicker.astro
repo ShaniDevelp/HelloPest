@@ -1,0 +1,65 @@
+---
+// Instant-quote builder: picks become a pre-filled WhatsApp message.
+import Icon from './Icon.astro';
+import { site } from '../config';
+import { useI18n } from '../i18n';
+const { t, c } = useI18n(Astro.url);
+const p = t.picker;
+---
+<section class="relative overflow-hidden bg-ink py-20 text-white md:py-28">
+  <div data-parallax="-30" class="pointer-events-none absolute -top-24 -end-[10%] h-[420px] w-[420px] rounded-full bg-blue/30 blur-[100px]"></div>
+  <div class="wrap relative grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+    <div>
+      <p class="kicker !text-white/60">{p.kicker}</p>
+      <h2 data-split class="display-lg mt-5 !text-white">{p.title}</h2>
+      <p data-reveal class="mt-6 max-w-md text-lg text-white/70">{p.lead}</p>
+      <ul data-reveal class="mt-8 space-y-3 text-white/80">
+        {p.bullets.map((b) => <li class="flex items-center gap-3"><Icon name="check" class="h-5 w-5 text-blue" /> {b}</li>)}
+      </ul>
+    </div>
+
+    <form data-reveal data-picker data-tpl={p.tpl} class="self-center rounded-[2rem] bg-white p-6 text-ink md:p-9" onsubmit="return false">
+      <fieldset>
+        <legend class="font-display text-lg font-bold">{p.q1}</legend>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {c.services.map((s, i) => (
+            <label class="chip"><input type="radio" name="pest" value={s.name} class="sr-only" checked={i === 0} />{s.chip}</label>
+          ))}
+          <label class="chip"><input type="radio" name="pest" value={p.notSure} class="sr-only" />{p.notSure}</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-7">
+        <legend class="font-display text-lg font-bold">{p.q2}</legend>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          <select name="property" class="field" aria-label={p.property}>
+            {c.propertyTypes.map((o) => <option value={o.label}>{o.label}</option>)}
+          </select>
+          <select name="area" class="field" aria-label={p.emirate}>
+            {c.areas.map((o) => <option value={o.label}>{o.label}</option>)}
+          </select>
+        </div>
+      </fieldset>
+
+      <a data-picker-link data-loc="picker" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" data-magnetic class="btn-wa mt-8 w-full !py-4 text-base">
+        <Icon name="whatsapp" class="h-5 w-5" /> {p.cta}
+      </a>
+      <p class="mt-4 text-center text-sm text-ink-600">{p.orCall} <a href={site.phoneHref} data-loc="picker" class="font-semibold text-ink underline decoration-blue decoration-2 underline-offset-4"><span dir="ltr">{site.phoneDisplay}</span></a></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-picker]').forEach((form) => {
+    const link = form.querySelector<HTMLAnchorElement>('[data-picker-link]')!;
+    const base = link.href;
+    const tpl = form.dataset.tpl!;
+    const update = () => {
+      const d = new FormData(form);
+      const text = tpl.replace('{pest}', String(d.get('pest'))).replace('{property}', String(d.get('property'))).replace('{area}', String(d.get('area')));
+      link.href = `${base}?text=${encodeURIComponent(text)}`;
+    };
+    form.addEventListener('change', update);
+    update();
+  });
+</script>

@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '../config';
+import { useI18n } from '../i18n';
+const { t } = useI18n(Astro.url);
+
+interface Props { heading?: string; sub?: string }
+const { heading = t.bigCta.heading, sub = t.bigCta.sub } = Astro.props;
+---
+<section class="grain relative overflow-hidden bg-blue py-24 text-white md:py-32">
+  <svg data-parallax="-30" viewBox="0 0 24 24" class="pointer-events-none absolute -end-16 -bottom-24 h-[480px] w-[480px] rotate-[-18deg] text-white/10" aria-hidden="true">
+    <g fill="currentColor" stroke="currentColor" stroke-linecap="round">
+      <ellipse cx="12" cy="14.3" rx="4.3" ry="5.5" stroke="none" /><circle cx="12" cy="7.5" r="2.25" stroke="none" />
+      <path d="M11 5.8Q9.6 3 7.2 2.4M13 5.8Q14.4 3 16.8 2.4M8 11.2L4.8 9.4M7.7 14.3H4.2M8 17.4L5 19.5M16 11.2L19.2 9.4M16.3 14.3H19.8M16 17.4L19 19.5" fill="none" stroke-width="1.4" />
+    </g>
+  </svg>
+  <div class="wrap relative">
+    <h2 data-split class="display-xl max-w-4xl !text-white">{heading}</h2>
+    <p data-reveal class="mt-6 max-w-xl text-lg text-white/85">{sub}</p>
+    <div data-reveal class="mt-10 flex flex-wrap gap-3">
+      <a href={whatsappLink(t.waDefault)} data-loc="big_cta" target="_blank" rel="noopener" data-magnetic class="btn-ink !px-8 !py-4 text-base"><Icon name="whatsapp" class="h-5 w-5 text-whatsapp" /> {t.cta.whatsappUs}</a>
+      <a href={site.phoneHref} data-loc="big_cta" data-magnetic class="btn !border !border-white/40 !px-8 !py-4 text-base text-white hover:!border-white"><Icon name="phone" class="h-5 w-5" /> <span dir="ltr">{site.phoneDisplay}</span></a>
+    </div>
+  </div>
+</section>

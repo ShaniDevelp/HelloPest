@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+import BigCta from '../components/BigCta.astro';
+import { site, whatsappLink } from '../config';
+import { faqSchema, breadcrumbSchema, serviceSchema } from '../lib/schema';
+import { useI18n, hreflang } from '../i18n';
+
+interface Props { slug: string }
+const { lang, t, c, path } = useI18n(Astro.url);
+const s = c.services.find((x) => x.slug === Astro.props.slug)!;
+const related = c.services.filter((x) => x.slug !== s.slug).slice(0, 3);
+const T = t.service;
+const url = path(`/services/${s.slug}`);
+---
+<Base
+  title={s.title}
+  description={s.description}
+  schema={[
+    serviceSchema(s, url, hreflang[lang]),
+    faqSchema(s.faqs, hreflang[lang]),
+    breadcrumbSchema([
+      { name: t.nav.home, path: path('/') },
+      { name: t.nav.services, path: path('/services') },
+      { name: s.name, path: url },
+    ]),
+  ]}
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div data-parallax="-20" class="pointer-events-none absolute -top-32 -start-[10%] h-[380px] w-[380px] rounded-full bg-blue/20 blur-[90px]"></div>
+    <div class="wrap relative grid items-start gap-12 pt-10 pb-20 md:pt-16 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:pb-28">
+      <div>
+        <nav class="mb-8 flex flex-wrap items-center gap-2 text-sm text-ink-600" aria-label="Breadcrumb">
+          <a href={path('/')} class="hover:text-ink">{t.nav.home}</a><span class="text-ink/30">/</span><a href={path('/services')} class="hover:text-ink">{t.nav.services}</a><span class="text-ink/30">/</span><span class="text-ink">{s.name}</span>
+        </nav>
+        <p class="kicker">{T.kicker}</p>
+        <h1 data-split="hero" class="display-xl mt-6">{T.h1(s.name)}</h1>
+        <p data-reveal class="mt-8 max-w-xl text-lg leading-relaxed text-ink-600 md:text-xl">{s.short}</p>
+        <div data-reveal class="mt-8 inline-flex items-baseline gap-2 rounded-2xl bg-white px-5 py-3">
+          <span class="text-ink-600">{t.from}</span>
+          <span class="font-display text-4xl font-bold tracking-[-0.04em]">{t.aed(s.priceFrom)}</span>
+          <span class="text-sm text-ink-600">{t.inclVat}</span>
+        </div>
+        <div data-reveal class="mt-8 flex flex-wrap gap-3">
+          <a href={whatsappLink(T.wa(s.name))} data-loc="service_hero" target="_blank" rel="noopener" data-magnetic class="btn-wa !px-7 !py-4 text-base"><Icon name="whatsapp" class="h-5 w-5" /> {t.cta.whatsappUs}</a>
+          <a href={site.phoneHref} data-loc="service_hero" data-magnetic class="btn-ghost !px-7 !py-4 text-base"><Icon name="phone" class="h-5 w-5" /> {t.cta.callNow}</a>
+        </div>
+      </div>
+      <div data-reveal class="lg:sticky lg:top-28">
+        <QuoteForm defaultService={s.slug} heading={T.quote(s.name)} />
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNS -->
+  <section class="bg-white py-20 md:py-28">
+    <div class="wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+      <div>
+        <p class="kicker">{T.signsKicker}</p>
+        <h2 data-split class="display-lg mt-5">{T.signsTitle(s.name)}</h2>
+        <p data-reveal class="mt-6 max-w-md text-lg text-ink-600">{T.signsLead}</p>
+      </div>
+      <ol class="border-t border-ink/15">
+        {s.signs.map((sign, i) => (
+          <li data-reveal class="flex items-baseline gap-6 border-b border-ink/15 py-6">
+            <span class="font-display text-sm font-semibold text-blue">{String(i + 1).padStart(2, '0')}</span>
+            <span class="font-display text-xl font-semibold tracking-[-0.02em] md:text-2xl">{sign}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <Steps heading={T.stepsTitle(s.name)} steps={s.process.map((title) => ({ title }))} />
+
+  <!-- AREAS -->
+  <section class="border-y border-ink/10 bg-white py-14">
+    <div class="wrap flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+      <h2 class="font-display text-2xl font-bold">{T.availableIn(s.name)}</h2>
+      <ul class="flex flex-wrap gap-2">
+        {c.areas.map((a) => <li class="flex items-center gap-1.5 rounded-full bg-paper px-4 py-2 text-[15px] font-medium"><Icon name="pin" class="h-4 w-4 text-blue" />{a.label}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={s.faqs} heading={T.faqTitle(s.name)} />
+
+  <section class="pb-20 md:pb-28">
+    <div class="wrap">
+      <h2 data-split class="display-md">{T.related}</h2>
+      <div class="mt-10"><ServiceRows items={related} /></div>
+    </div>
+  </section>
+
+  <BigCta heading={T.ctaTitle(s.name)} />
+</Base>

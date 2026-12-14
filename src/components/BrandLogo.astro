@@ -1,0 +1,116 @@
+---
+// Hello Pest — logo concepts, round 2. Brand colours: blue #0EA5E9, ink #1F2328.
+// Text is live web-font for review; outline to SVG once a concept is chosen.
+interface Props {
+  variant: 'typing' | 'home' | 'seal' | 'pin' | 'hi';
+  class?: string;
+  on?: 'light' | 'dark' | 'blue';
+  tagline?: boolean;
+}
+const { variant, class: cls = '', on = 'light', tagline = false } = Astro.props;
+
+const BLUE = '#0EA5E9';
+const INK = '#1F2328';
+// a = accent (blue), b = text/ink, s = mark shape, i = content on mark shape
+const p = {
+  light: { a: BLUE, b: INK, s: BLUE, i: '#fff', k: INK },
+  dark: { a: BLUE, b: '#fff', s: BLUE, i: '#fff', k: '#fff' },
+  blue: { a: '#fff', b: INK, s: '#fff', i: BLUE, k: INK },
+}[on];
+
+// Reusable bug glyph in a 24×24 box.
+const bug = (fill: string, t: string) => `
+  <g transform="${t}" fill="${fill}" stroke="${fill}" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="12" cy="14.3" rx="4.3" ry="5.5" stroke="none"/>
+    <circle cx="12" cy="7.5" r="2.25" stroke="none"/>
+    <path d="M11 5.8 Q9.6 3 7.2 2.4 M13 5.8 Q14.4 3 16.8 2.4 M8 11.2 L4.8 9.4 M7.7 14.3 L4.2 14.3 M8 17.4 L5 19.5 M16 11.2 L19.2 9.4 M16.3 14.3 L19.8 14.3 M16 17.4 L19 19.5" fill="none" stroke-width="1.6"/>
+  </g>`;
+
+const sealId = `seal-${Math.random().toString(36).slice(2, 8)}`;
+---
+<span dir="ltr" class:list={['hp-latin inline-flex items-center select-none', cls]} aria-label="Hello Pest">
+
+  {variant === 'typing' && (
+    <>
+      <!-- 1 · TYPING… — a chat "typing" indicator where the last dot is a bug walking out. Friendly, WhatsApp-native. -->
+      <svg viewBox="0 0 100 100" class="h-[1em] w-auto shrink-0" aria-hidden="true">
+        <path d="M37 14 H63 A31 31 0 0 1 63 76 H40 L18 92 L23 71 A31 31 0 0 1 37 14 Z" fill={p.s} />
+        <circle cx="30" cy="45" r="7" fill={p.i} />
+        <circle cx="51" cy="45" r="7" fill={p.i} />
+        <Fragment set:html={bug(p.i, 'translate(61 34.5) scale(0.95) rotate(25 12 12)')} />
+      </svg>
+      <span class="ml-[0.22em] font-['Nunito'] text-[0.6em] font-black leading-none tracking-[-0.025em]">
+        <span style={`color:${p.a}`}>hello</span><span style={`color:${p.b}`}>pest</span>
+        {tagline && <span class="mt-[0.4em] block text-[0.22em] font-bold tracking-[0.3em] uppercase" style={`color:${p.b};opacity:.55`}>pest control · uae</span>}
+      </span>
+    </>
+  )}
+
+  {variant === 'home' && (
+    <>
+      <!-- 2 · HOME-H — the lowercase "h" draws a house under a protective roof. Premium, residential. -->
+      <svg viewBox="0 0 100 100" class="h-[1em] w-auto shrink-0" aria-hidden="true">
+        <path d="M10 48 L50 14 L90 48" fill="none" stroke={p.a} stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M32 40 V88 M32 64 C32 50 68 50 68 64 V88" fill="none" stroke={p.k} stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+        <circle cx="68" cy="36" r="6" fill={p.a} />
+      </svg>
+      <span class="ml-[0.24em] flex flex-col font-['Sora'] font-extrabold uppercase leading-[0.95] tracking-[0.04em]">
+        <span class="text-[0.4em]" style={`color:${p.k}`}>Hello</span>
+        <span class="text-[0.4em]" style={`color:${p.a}`}>Pest</span>
+        {tagline && <span class="mt-[0.5em] text-[0.1em] font-semibold tracking-[0.35em]" style={`color:${p.k};opacity:.55`}>Pest-free homes · UAE</span>}
+      </span>
+    </>
+  )}
+
+  {variant === 'seal' && (
+    <>
+      <!-- 3 · SEAL — circular certification badge. Reads "licensed & approved"; great for vans, uniforms, stickers. -->
+      <svg viewBox="0 0 120 120" class="h-[1.25em] w-auto shrink-0" aria-hidden="true">
+        <defs><path id={sealId} d="M60 60 m-43 0 a43 43 0 1 1 86 0 a43 43 0 1 1 -86 0" /></defs>
+        <circle cx="60" cy="60" r="58" fill={p.s} />
+        <circle cx="60" cy="60" r="34" fill={p.i} />
+        <text font-family="Poppins, sans-serif" font-weight="700" font-size="11" fill={p.i} dominant-baseline="central">
+          <textPath href={`#${sealId}`} startOffset="0" textLength="266" lengthAdjust="spacing">HELLO PEST • PEST CONTROL • UAE •</textPath>
+        </text>
+        <Fragment set:html={bug(p.k === '#fff' ? INK : p.k, 'translate(41 39) scale(1.6)')} />
+        <path d="M43 79 L77 41" stroke={p.s} stroke-width="5" stroke-linecap="round" />
+      </svg>
+      <span class="ml-[0.28em] font-['Poppins'] text-[0.5em] font-extrabold leading-none tracking-[-0.02em]">
+        <span style={`color:${p.a}`}>Hello</span> <span style={`color:${p.b}`}>Pest</span>
+        {tagline && <span class="mt-[0.45em] block text-[0.24em] font-semibold tracking-[0.3em] uppercase" style={`color:${p.b};opacity:.55`}>DM approved</span>}
+      </span>
+    </>
+  )}
+
+  {variant === 'pin' && (
+    <>
+      <!-- 4 · DOORSTEP PIN — map pin with a negative-space bug: "we come to you". Local-SEO friendly. -->
+      <svg viewBox="0 0 100 100" class="h-[1em] w-auto shrink-0" aria-hidden="true">
+        <ellipse cx="50" cy="94" rx="16" ry="3.5" fill={p.k} opacity=".18" />
+        <path d="M50 4 C29 4 15 19 15 39 C15 63 50 90 50 90 C50 90 85 63 85 39 C85 19 71 4 50 4 Z" fill={p.s} />
+        <circle cx="50" cy="38" r="23" fill={p.i} />
+        <Fragment set:html={bug(p.s, 'translate(32 20) scale(1.5)')} />
+      </svg>
+      <span class="ml-[0.2em] font-['Poppins'] text-[0.56em] font-extrabold leading-none tracking-[-0.03em]">
+        <span style={`color:${p.b}`}>Hello</span><span style={`color:${p.a}`}>Pest</span>
+        {tagline && <span class="mt-[0.45em] block text-[0.22em] font-semibold tracking-[0.25em] uppercase" style={`color:${p.b};opacity:.55`}>we come to you</span>}
+      </span>
+    </>
+  )}
+
+  {variant === 'hi' && (
+    <>
+      <!-- 5 · HI! — a bubble saying "hi" where the dot of the i is a bug. Playful, instantly memorable. -->
+      <svg viewBox="0 0 100 100" class="h-[1em] w-auto shrink-0" aria-hidden="true">
+        <path d="M30 8 H70 A24 24 0 0 1 94 32 V58 A24 24 0 0 1 70 82 H66 L78 96 L50 82 H30 A24 24 0 0 1 6 58 V32 A24 24 0 0 1 30 8 Z" fill={p.k} />
+        <path d="M30 26 V66 M30 50 C30 38 54 38 54 50 V66" fill="none" stroke={on === 'dark' ? INK : '#fff'} stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M70 46 V66" fill="none" stroke={on === 'dark' ? INK : '#fff'} stroke-width="9.5" stroke-linecap="round" />
+        <Fragment set:html={bug(on === 'blue' ? '#fff' : BLUE, 'translate(60.5 16) scale(0.8)')} />
+      </svg>
+      <span class="ml-[0.24em] font-['Fredoka'] text-[0.62em] font-semibold leading-none tracking-[-0.01em]">
+        <span style={`color:${p.b}`}>hello</span><span style={`color:${p.a}`}> pest</span>
+        {tagline && <span class="mt-[0.4em] block font-['Poppins'] text-[0.2em] font-semibold tracking-[0.3em] uppercase" style={`color:${p.b};opacity:.55`}>say bye to bugs</span>}
+      </span>
+    </>
+  )}
+</span>

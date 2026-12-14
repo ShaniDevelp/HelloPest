@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+import BrandLogo from './BrandLogo.astro';
+import { site, whatsappLink } from '../config';
+import { useI18n, neutralPath, localePath, cleanPath } from '../i18n';
+
+interface Props { minimal?: boolean }
+const { minimal = false } = Astro.props;
+const { lang, t, path } = useI18n(Astro.url);
+
+const nav = [
+  { href: path('/services'), label: t.nav.services },
+  { href: path('/about'), label: t.nav.about },
+  { href: path('/contact'), label: t.nav.contact },
+];
+const current = cleanPath(Astro.url.pathname);
+const otherLang = lang === 'ar' ? 'en' : 'ar';
+const switchHref = localePath(otherLang, neutralPath(Astro.url.pathname));
+---
+<header data-header class="group/h sticky top-0 z-40 transition-transform duration-500 ease-out-expo">
+  {!minimal && (
+    <div class="marquee overflow-hidden bg-ink text-[12.5px] font-medium text-white/80">
+      <div class="marquee-track flex w-max gap-8 py-2 whitespace-nowrap">
+        {[...t.strip, ...t.strip].map((s) => (
+          <span class="flex items-center gap-8">{s}<span class="h-1 w-1 rounded-full bg-blue"></span></span>
+        ))}
+      </div>
+    </div>
+  )}
+  <div class="border-b border-transparent bg-paper/85 backdrop-blur-md transition-colors group-[.is-scrolled]/h:border-line">
+    <div class="wrap flex h-[72px] items-center justify-between gap-4">
+      <a href={path('/')} class="shrink-0" aria-label={`${site.name} — ${t.nav.home}`}>
+        <BrandLogo variant="hi" class="text-[38px]" />
+      </a>
+
+      {!minimal && (
+        <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} class:list={[
+              'rounded-full px-4 py-2 text-[15px] font-medium transition hover:bg-ink/5',
+              current.startsWith(n.href) ? 'bg-ink/5 text-ink' : 'text-ink-600',
+            ]}>{n.label}</a>
+          ))}
+        </nav>
+      )}
+
+      <div class="flex items-center gap-2">
+        <a href={site.phoneHref} data-loc="header" class="hidden items-center gap-2 rounded-full px-3 py-2 text-[15px] font-semibold text-ink lg:flex">
+          <Icon name="phone" class="h-4 w-4 text-blue" /><span dir="ltr">{site.phoneDisplay}</span>
+        </a>
+        <a href={switchHref} hreflang={otherLang === 'ar' ? 'ar-AE' : 'en-AE'} lang={otherLang} aria-label={t.switchLabel}
+           class="rounded-full border border-ink/15 px-3.5 py-2 text-sm font-semibold text-ink transition hover:border-ink/40">
+          {t.switchTo}
+        </a>
+        <a href={whatsappLink(t.waDefault)} data-loc="header" target="_blank" rel="noopener" class="btn-wa !px-4 !py-2.5 text-sm sm:!px-5">
+          <Icon name="whatsapp" class="h-4 w-4" /><span class="hidden sm:inline">{t.cta.whatsappUs}</span><span class="sm:hidden">{t.cta.chat}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>

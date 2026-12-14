@@ -1,0 +1,48 @@
+---
+// Decorative WhatsApp-style conversation that animates in (see scripts/motion.ts → [data-chat]).
+import Icon from './Icon.astro';
+import { site } from '../config';
+import { useI18n } from '../i18n';
+const { t } = useI18n(Astro.url);
+---
+<div class="relative" aria-hidden="true">
+  <div data-parallax="-12" class="absolute -top-10 -end-6 h-56 w-56 rounded-full bg-blue/25 blur-3xl"></div>
+  <div data-parallax="-25" class="absolute -bottom-8 -start-10 h-40 w-40 rounded-full bg-sun/40 blur-3xl"></div>
+
+  <div data-chat class="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_30px_80px_-30px_rgba(20,23,26,.35)]">
+    <div class="flex items-center gap-3 border-b border-line px-5 py-4">
+      <span class="relative">
+        <img src="/favicon.svg" alt="" width="40" height="40" class="h-10 w-10" />
+        <span class="absolute -end-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white bg-whatsapp"></span>
+      </span>
+      <div class="leading-tight">
+        <p class="font-semibold text-ink">{site.name}</p>
+        <p class="text-xs text-ink-600">{t.chat.status}</p>
+      </div>
+      <Icon name="whatsapp" class="ms-auto h-5 w-5 text-whatsapp" />
+    </div>
+
+    <div class="flex min-h-[440px] flex-col gap-2.5 bg-blue-50/60 px-4 py-5 text-[14.5px] leading-snug">
+      <div data-msg="out" class="w-fit ms-auto max-w-[80%] rounded-2xl rounded-ee-md bg-ink px-4 py-2.5 text-white">{t.chat.m1}</div>
+      <div data-msg="in" class="w-fit max-w-[85%] rounded-2xl rounded-es-md bg-white px-4 py-2.5 text-ink shadow-sm" set:html={t.chat.m2} />
+      <div data-msg="in" class="w-fit max-w-[85%] rounded-2xl rounded-es-md bg-white px-4 py-2.5 text-ink shadow-sm">
+        <span class="font-display text-2xl font-bold">{t.aed(149)}</span> <span class="text-ink-600">{t.chat.m3}</span>
+      </div>
+      <div data-msg="out" class="w-fit ms-auto max-w-[80%] rounded-2xl rounded-ee-md bg-ink px-4 py-2.5 text-white">{t.chat.m4}</div>
+      <div data-msg="in" class="flex w-fit max-w-[85%] items-center gap-3 rounded-2xl rounded-es-md border border-whatsapp/40 bg-white px-4 py-3 text-ink shadow-sm">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-whatsapp text-ink-900"><Icon name="check" class="h-4 w-4" /></span>
+        <span><span class="block font-semibold">{t.chat.confirmed}</span><span class="text-sm text-ink-600">{t.chat.confirmedSub}</span></span>
+      </div>
+      <div data-typing class="hidden w-fit items-center gap-1 rounded-2xl rounded-es-md bg-white px-4 py-3 shadow-sm">
+        <span class="typing-dot h-2 w-2 rounded-full bg-ink-600"></span>
+        <span class="typing-dot h-2 w-2 rounded-full bg-ink-600"></span>
+        <span class="typing-dot h-2 w-2 rounded-full bg-ink-600"></span>
+      </div>
+    </div>
+  </div>
+
+  <div data-parallax="-40" class="absolute -top-5 end-3 rotate-[6deg] rounded-2xl bg-sun px-4 py-3 font-display text-ink shadow-lg sm:top-auto sm:end-auto sm:-bottom-5 sm:-start-6 sm:rotate-[-6deg]">
+    <span class="block text-2xl font-bold leading-none">{t.chat.sticker}</span>
+    <span class="text-xs font-semibold">{t.chat.stickerSub}</span>
+  </div>
+</div>
