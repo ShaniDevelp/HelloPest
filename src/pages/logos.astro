@@ -1,6 +1,7 @@
 ---
 // Internal brand review page — noindex, remove before launch.
 import BrandLogo from '../components/BrandLogo.astro';
+import BunnyLogo from '../components/BunnyLogo.astro';
 import '../styles/global.css';
 
 const concepts = [
@@ -9,6 +10,13 @@ const concepts = [
   { id: 'seal', name: '3 · Seal', note: 'Certification badge. Reads licensed & approved — vans, uniforms, stickers.' },
   { id: 'pin', name: '4 · Doorstep Pin', note: 'Map pin with a negative-space bug — "we come to you". Local-search vibe.' },
   { id: 'hi', name: '5 · Hi!', note: 'Speech bubble says "hi" — the dot of the i is a bug. Playful, memorable.' },
+] as const;
+
+const bunnies = [
+  { id: 'side', name: 'D · Side peek (your pick)', note: 'Bunny hides behind the "o" and leans out to peek at "Pest", paw on the edge.' },
+  { id: 'peek', name: 'A · Peek-a-boo O', note: 'Bunny pops up from behind the "o" and holds its rim. "Hello" stays readable, bunny is the star.' },
+  { id: 'hole', name: 'B · Burrow O', note: 'The "o" becomes a burrow — bunny climbs out waving hello. Most playful, most "hello".' },
+  { id: 'behind', name: 'C · Behind the letters', note: 'Bunny hides behind "ll" — only ears, eyes and paws show. Cleanest, letters untouched.' },
 ] as const;
 ---
 <!doctype html>
@@ -25,6 +33,34 @@ const concepts = [
   <body class="bg-slate-100 font-sans">
     <div class="mx-auto max-w-6xl space-y-14 px-5 py-12">
       <h1 class="text-2xl font-bold">Hello Pest — logo concepts</h1>
+
+      <h2 class="pt-2 text-sm font-semibold uppercase tracking-widest text-slate-500">Round 3 · Bunny wordmark</h2>
+      {bunnies.map((c) => (
+        <section class="space-y-4">
+          <div>
+            <h2 class="text-xl font-bold">{c.name}</h2>
+            <p class="text-sm text-slate-500">{c.note}</p>
+          </div>
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="flex h-72 items-center justify-center rounded-2xl bg-white md:col-span-2">
+              <BunnyLogo variant={c.id} class="text-[110px]" tagline />
+            </div>
+            <div class="flex h-72 items-center justify-center rounded-2xl bg-[#1F2328]">
+              <BunnyLogo variant={c.id} class="text-[56px]" on="dark" />
+            </div>
+            <div class="flex h-24 items-center gap-6 rounded-2xl bg-white px-6 md:col-span-2">
+              <BunnyLogo variant={c.id} class="text-[40px]" />
+              <span class="ml-auto hidden text-sm font-medium text-slate-500 sm:block">Services · About · Contact</span>
+              <span class="rounded-xl bg-[#25d366] px-4 py-2 text-sm font-semibold text-white">WhatsApp</span>
+            </div>
+            <div class="flex h-24 items-center justify-center gap-5 rounded-2xl bg-[#0EA5E9]">
+              <BunnyLogo variant={c.id} class="text-[38px]" on="blue" />
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <h2 class="pt-8 text-sm font-semibold uppercase tracking-widest text-slate-500">Round 2</h2>
 
       {concepts.map((c) => (
         <section class="space-y-4">

@@ -10,13 +10,12 @@ const { t, path } = useI18n(Astro.url);
 <ul class="border-t border-ink/15">
   {items.map((s, i) => (
     <li data-reveal class="border-b border-ink/15">
-      <a href={path(`/services/${s.slug}`)} class="group relative isolate grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-1 overflow-hidden py-6 md:grid-cols-[4rem_minmax(0,1.1fr)_minmax(0,1fr)_9rem_3.5rem] md:gap-x-8 md:py-8">
+      <a href={path(`/services/${s.slug}`)} class="group relative isolate grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-1 overflow-hidden py-6 md:grid-cols-[4rem_minmax(0,1.1fr)_minmax(0,1fr)_3.5rem] md:gap-x-8 md:py-8">
         <span class="absolute inset-0 -z-10 origin-left scale-x-0 bg-blue transition-transform duration-700 ease-out-expo group-hover:scale-x-100 rtl:origin-right"></span>
         <span class="font-display text-sm font-semibold text-ink-600 transition-colors group-hover:text-white/70 md:text-base">{String(i + start).padStart(2, '0')}</span>
         <span class="font-display text-[clamp(1.5rem,3vw,2.5rem)] font-bold leading-[1.1] tracking-[-0.035em] text-ink transition-[color,transform] duration-500 ease-out-expo group-hover:translate-x-2 group-hover:text-white rtl:group-hover:-translate-x-2">{s.name}</span>
         <span class="col-start-2 text-[15px] text-ink-600 transition-colors group-hover:text-white/85 md:col-start-auto">{s.short}</span>
-        <span class="col-start-2 text-sm text-ink-600 transition-colors group-hover:text-white/85 md:col-start-auto md:text-end">{t.from} <strong class="font-display text-lg text-ink group-hover:text-white">{t.aed(s.priceFrom)}</strong></span>
-        <span class="col-start-3 row-span-3 row-start-1 flex h-12 w-12 items-center justify-center justify-self-end rounded-full border border-ink/15 transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-white group-hover:bg-white md:col-start-auto md:row-span-1 md:row-start-auto rtl:group-hover:-rotate-45">
+        <span class="col-start-3 row-span-2 row-start-1 flex h-12 w-12 items-center justify-center justify-self-end rounded-full border border-ink/15 transition-all duration-500 ease-out-expo group-hover:rotate-45 group-hover:border-white group-hover:bg-white md:col-start-auto md:row-span-1 md:row-start-auto rtl:group-hover:-rotate-45">
           <Icon name="arrow-ur" class="h-5 w-5 text-ink" />
         </span>
       </a>

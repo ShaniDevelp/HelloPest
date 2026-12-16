@@ -25,9 +25,7 @@ const { t } = useI18n(Astro.url);
     <div class="flex min-h-[440px] flex-col gap-2.5 bg-blue-50/60 px-4 py-5 text-[14.5px] leading-snug">
       <div data-msg="out" class="w-fit ms-auto max-w-[80%] rounded-2xl rounded-ee-md bg-ink px-4 py-2.5 text-white">{t.chat.m1}</div>
       <div data-msg="in" class="w-fit max-w-[85%] rounded-2xl rounded-es-md bg-white px-4 py-2.5 text-ink shadow-sm" set:html={t.chat.m2} />
-      <div data-msg="in" class="w-fit max-w-[85%] rounded-2xl rounded-es-md bg-white px-4 py-2.5 text-ink shadow-sm">
-        <span class="font-display text-2xl font-bold">{t.aed(149)}</span> <span class="text-ink-600">{t.chat.m3}</span>
-      </div>
+      <div data-msg="in" class="w-fit max-w-[85%] rounded-2xl rounded-es-md bg-white px-4 py-2.5 text-ink shadow-sm [&_strong]:font-display [&_strong]:text-lg" set:html={t.chat.m3} />
       <div data-msg="out" class="w-fit ms-auto max-w-[80%] rounded-2xl rounded-ee-md bg-ink px-4 py-2.5 text-white">{t.chat.m4}</div>
       <div data-msg="in" class="flex w-fit max-w-[85%] items-center gap-3 rounded-2xl rounded-es-md border border-whatsapp/40 bg-white px-4 py-3 text-ink shadow-sm">
         <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-whatsapp text-ink-900"><Icon name="check" class="h-4 w-4" /></span>

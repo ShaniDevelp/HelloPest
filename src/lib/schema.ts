@@ -22,7 +22,7 @@ export const breadcrumbSchema = (crumbs: { name: string; path: string }[]) => ({
   })),
 });
 
-export const serviceSchema = (s: { name: string; description: string; priceFrom: number }, path: string, inLanguage: string) => ({
+export const serviceSchema = (s: { name: string; description: string }, path: string, inLanguage: string) => ({
   '@context': 'https://schema.org',
   '@type': 'Service',
   serviceType: s.name,
@@ -32,5 +32,4 @@ export const serviceSchema = (s: { name: string; description: string; priceFrom:
   url: `${site.url}${path}`,
   provider: { '@id': `${site.url}/#business` },
   areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
-  offers: { '@type': 'Offer', priceCurrency: 'AED', price: s.priceFrom },
 });

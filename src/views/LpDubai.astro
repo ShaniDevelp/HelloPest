@@ -41,12 +41,12 @@ const l = t.lp;
 
   <section class="py-20 md:py-24">
     <div class="wrap">
-      <h2 data-split class="display-lg">{l.pricesTitle}</h2>
+      <h2 data-split class="display-lg">{l.servicesTitle}</h2>
       <ul class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {c.services.map((s) => (
-          <li data-reveal class="flex items-center justify-between gap-4 rounded-[1.5rem] bg-white p-6">
+          <li data-reveal class="rounded-[1.5rem] bg-white p-6">
             <span class="font-display text-xl font-bold">{s.name}</span>
-            <span class="shrink-0 text-sm text-ink-600">{t.from} <strong class="font-display text-xl text-ink">{t.aed(s.priceFrom)}</strong></span>
+            <p class="mt-2 text-[15px] text-ink-600">{s.short}</p>
           </li>
         ))}
       </ul>

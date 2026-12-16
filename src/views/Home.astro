@@ -37,15 +37,13 @@ const icons = ['shield', 'leaf', 'clock'] as const;
         </div>
         <div data-reveal class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[15px] text-ink-600">
           <span class="flex items-center gap-2"><span class="flex text-sun">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span><strong class="text-ink">{site.googleRating}</strong> Google</span>
-          <span set:html={h.fromPrice} class="[&_strong]:text-ink" />
+          <span set:html={h.heroWarranty} class="[&_strong]:text-ink" />
           <span>{t.hoursShort}</span>
         </div>
       </div>
       <HeroChat />
     </div>
   </section>
-
-  <StatsBand />
 
   <!-- SERVICES -->
   <section class="py-20 md:py-28">
@@ -91,5 +89,6 @@ const icons = ['shield', 'leaf', 'clock'] as const;
   <Steps />
   <Reviews />
   <Faq items={c.homeFaqs} />
+  <StatsBand />
   <BigCta />
 </Base>

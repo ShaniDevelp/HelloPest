@@ -12,12 +12,11 @@ type ServiceText = {
   process: string[];
   faqs: { q: string; a: string }[];
 };
-export type Service = ServiceText & { slug: string; priceFrom: number };
+export type Service = ServiceText & { slug: string };
 
-const services: { slug: string; priceFrom: number; en: ServiceText; ar: ServiceText }[] = [
+const services: { slug: string; en: ServiceText; ar: ServiceText }[] = [
   {
     slug: 'cockroach-control',
-    priceFrom: 149,
     en: {
       name: 'Cockroach Control',
       chip: 'Cockroaches',
@@ -49,7 +48,6 @@ const services: { slug: string; priceFrom: number; en: ServiceText; ar: ServiceT
   },
   {
     slug: 'bed-bug-treatment',
-    priceFrom: 299,
     en: {
       name: 'Bed Bug Treatment',
       chip: 'Bed bugs',
@@ -81,7 +79,6 @@ const services: { slug: string; priceFrom: number; en: ServiceText; ar: ServiceT
   },
   {
     slug: 'termite-control',
-    priceFrom: 499,
     en: {
       name: 'Termite Control',
       chip: 'Termites',
@@ -111,7 +108,6 @@ const services: { slug: string; priceFrom: number; en: ServiceText; ar: ServiceT
   },
   {
     slug: 'rodent-control',
-    priceFrom: 249,
     en: {
       name: 'Rodent Control',
       chip: 'Rats & mice',
@@ -141,7 +137,6 @@ const services: { slug: string; priceFrom: number; en: ServiceText; ar: ServiceT
   },
   {
     slug: 'mosquito-control',
-    priceFrom: 199,
     en: {
       name: 'Mosquito & Fly Control',
       chip: 'Mosquitoes',
@@ -171,7 +166,6 @@ const services: { slug: string; priceFrom: number; en: ServiceText; ar: ServiceT
   },
   {
     slug: 'disinfection-services',
-    priceFrom: 179,
     en: {
       name: 'Disinfection & Sanitisation',
       chip: 'Disinfection',
@@ -239,18 +233,18 @@ const homeFaqs = {
     { q: 'Are you approved by Dubai Municipality?', a: `Yes. We are licensed by the Dubai Municipality Public Health Pest Control Section (licence ${site.dmLicense}) and use only approved products.` },
     { q: 'Do you offer same-day service?', a: 'Yes, in most areas of Dubai, Sharjah and Abu Dhabi if you book before 2pm.' },
     { q: 'Is there a warranty?', a: 'Every treatment includes a service warranty. If pests return within the warranty period, we re-treat free of charge.' },
-    { q: 'How do I pay?', a: 'Card, bank transfer or cash after the service. Prices include VAT.' },
+    { q: 'How do I pay?', a: 'Card, bank transfer or cash after the service.' },
   ],
   ar: [
     { q: 'هل أنتم معتمدون من بلدية دبي؟', a: `نعم، نحن مرخّصون من قسم مكافحة آفات الصحة العامة في بلدية دبي (ترخيص رقم ${site.dmLicense}) ونستخدم منتجات معتمدة فقط.` },
     { q: 'هل تقدمون الخدمة في نفس اليوم؟', a: 'نعم، في معظم مناطق دبي والشارقة وأبوظبي عند الحجز قبل الساعة 2 ظهراً.' },
     { q: 'هل يوجد ضمان؟', a: 'كل علاج يشمل ضمان خدمة. إذا عادت الحشرات خلال فترة الضمان، نعيد العلاج مجاناً.' },
-    { q: 'كيف أدفع؟', a: 'بالبطاقة أو التحويل البنكي أو نقداً بعد الخدمة. الأسعار شاملة ضريبة القيمة المضافة.' },
+    { q: 'كيف أدفع؟', a: 'بالبطاقة أو التحويل البنكي أو نقداً بعد الخدمة.' },
   ],
 };
 
 const build = (lang: 'en' | 'ar') => ({
-  services: services.map((s): Service => ({ slug: s.slug, priceFrom: s.priceFrom, ...s[lang] })),
+  services: services.map((s): Service => ({ slug: s.slug, ...s[lang] })),
   areas: areas.map((a) => ({ value: a.value, label: lang === 'ar' ? a.ar : a.value })),
   propertyTypes: propertyTypes.map((p) => ({ value: p.value, label: lang === 'ar' ? p.ar : p.value })),
   testimonials: testimonials[lang],
