@@ -115,26 +115,22 @@ const uid = Math.random().toString(36).slice(2, 8);
 
     {variant === 'side' && (
       <>
-        <!-- D · SIDE PEEK: the bunny hides behind the "o" and leans out to peek at "Pest", one paw gripping the edge. -->
-        <span style={`color:${pal.hello}`}>Hell</span>
-        <svg viewBox="0 0 172 188" class="ms-[0.01em] me-[0.03em] inline-block h-[1.2em] w-auto" aria-hidden="true">
-          <defs><clipPath id={`clip-${uid}`}><rect x="72" y="0" width="100" height="188" /></clipPath></defs>
+        <!-- D · SIDE PEEK: the bunny hides behind the "H" and leans out to the left, one paw gripping the stem. -->
+        <svg viewBox="0 0 112 188" class="-me-[0.07em] inline-block h-[1.2em] w-auto shrink-0" aria-hidden="true">
+          <defs><clipPath id={`clip-${uid}`}><rect x="0" y="0" width="112" height="188" /></clipPath></defs>
           <g clip-path={`url(#clip-${uid})`}>
-            <g transform="rotate(14 104 112)">
-              <Fragment set:html={ears(104, 108, 36, -8, 14)} />
-              <ellipse cx="104" cy="108" rx="44" ry="37" fill="#fff" stroke={INK} stroke-width="3.6" />
-              <Fragment set:html={face(114, 106)} />
+            <g transform="rotate(-16 92 112)">
+              <Fragment set:html={ears(92, 108, 36, -14, 8)} />
+              <ellipse cx="92" cy="108" rx="44" ry="37" fill="#fff" stroke={INK} stroke-width="3.6" />
+              <Fragment set:html={face(82, 106)} />
             </g>
           </g>
-          <circle cx="50" cy="141" r="35.5" fill="none" stroke={pal.hello} stroke-width="22" />
-          <g stroke={INK} stroke-width="3.4" stroke-linecap="round">
-            <ellipse cx="93" cy="150" rx="10" ry="12.5" fill="#fff" />
-            <path d="M89 145 h7 M89 153 h7" fill="none" stroke-width="2.4" />
-          </g>
           <g stroke={pal.pest} stroke-width="5" stroke-linecap="round">
-            <path d="M150 52 l10 -11 M158 72 l13 -3 M138 40 l2 -14" />
+            <path d="M30 56 l-10 -11 M20 76 l-14 -3 M44 42 l-2 -14" />
           </g>
         </svg>
+        <span class="relative" style={`color:${pal.hello}`}>H<svg viewBox="0 0 24 30" class="absolute -start-[0.06em] top-[0.5em] z-10 h-[0.21em] w-auto" aria-hidden="true"><g stroke={INK} stroke-width="3.4" stroke-linecap="round"><ellipse cx="12" cy="15" rx="9.5" ry="12.5" fill="#fff" /><path d="M8 10 h8 M8 18 h8" fill="none" stroke-width="2.4" /></g></svg></span>
+        <span style={`color:${pal.hello}`}>ello</span>
       </>
     )}
 

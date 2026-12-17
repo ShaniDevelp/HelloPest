@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import BrandLogo from './BrandLogo.astro';
+import BunnyLogo from './BunnyLogo.astro';
 import { site, whatsappLink } from '../config';
 import { useI18n, neutralPath, localePath, cleanPath } from '../i18n';
 
@@ -30,7 +30,7 @@ const switchHref = localePath(otherLang, neutralPath(Astro.url.pathname));
   <div class="border-b border-transparent bg-paper/85 backdrop-blur-md transition-colors group-[.is-scrolled]/h:border-line">
     <div class="wrap flex h-[72px] items-center justify-between gap-4">
       <a href={path('/')} class="shrink-0" aria-label={`${site.name} — ${t.nav.home}`}>
-        <BrandLogo variant="hi" class="text-[38px]" />
+        <BunnyLogo variant="side" class="text-[32px] md:text-[38px]" />
       </a>
 
       {!minimal && (
