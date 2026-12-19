@@ -3,7 +3,6 @@
 @theme {
   --font-display: "Bricolage Grotesque Variable", "Noto Kufi Arabic Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Figtree Variable", "IBM Plex Sans Arabic", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-brand: "Fredoka", ui-rounded, system-ui, sans-serif;
 
   /* Hello Pest brand */
   --color-blue: #0ea5e9;

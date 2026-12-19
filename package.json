@@ -13,7 +13,6 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/noto-kufi-arabic": "^5.3.1",
-    "@fontsource/fredoka": "^5.3.1",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
     "@fontsource/poppins": "^5.3.1",
     "@tailwindcss/vite": "^4.1.0",

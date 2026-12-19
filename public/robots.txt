@@ -4,6 +4,5 @@ Disallow: /lp/
 Disallow: /thank-you
 Disallow: /ar/lp/
 Disallow: /ar/thank-you
-Disallow: /logos
 
 Sitemap: https://www.example.ae/sitemap-index.xml

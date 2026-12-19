@@ -1,21 +1,21 @@
 ---
 // Hello Pest — "HelloPest" wordmark with an original bunny mascot living inside "Hello".
-// Live Poppins text for review; outline to SVG once a concept is chosen.
+// Approved logo: the bunny peeks from behind the "H".
 interface Props {
-  variant: 'peek' | 'hole' | 'behind' | 'side';
+  variant?: 'side';
   class?: string;
   on?: 'light' | 'dark' | 'blue';
   tagline?: boolean;
 }
-const { variant, class: cls = '', on = 'light', tagline = false } = Astro.props;
+const { variant = 'side', class: cls = '', on = 'light', tagline = false } = Astro.props;
 
 const BLUE = '#0EA5E9';
 const INK = '#1F2328';
 const PINK = '#F7B6C2';
 const pal = {
-  light: { hello: INK, pest: BLUE, hole: BLUE, tag: INK },
-  dark: { hello: '#fff', pest: BLUE, hole: BLUE, tag: '#fff' },
-  blue: { hello: INK, pest: '#fff', hole: INK, tag: INK },
+  light: { hello: INK, pest: BLUE, tag: INK },
+  dark: { hello: '#fff', pest: BLUE, tag: '#fff' },
+  blue: { hello: INK, pest: '#fff', tag: INK },
 }[on];
 
 // Bunny face parts, drawn around a head centred at (cx, cy). Outline is always ink so the white bunny reads on any background.
@@ -42,76 +42,10 @@ const ears = (cx: number, cy: number, ry: number, tiltL = -14, tiltR = 12) => `
     </g>
   </g>`;
 
-const paw = (x: number, y: number) => `
-  <g stroke="${INK}" stroke-width="3.2" stroke-linecap="round">
-    <ellipse cx="${x}" cy="${y}" rx="9" ry="6.5" fill="#fff"/>
-    <path d="M${x - 3} ${y + 1.5} v3.5 M${x + 3} ${y + 1.5} v3.5" fill="none" stroke-width="2.2"/>
-  </g>`;
-
 const uid = Math.random().toString(36).slice(2, 8);
 ---
 <span dir="ltr" class:list={['hp-latin inline-flex flex-col items-start select-none', cls]} aria-label="Hello Pest">
   <span class="bunny-word inline-flex items-baseline leading-none tracking-[-0.035em]">
-
-    {variant === 'peek' && (
-      <>
-        <!-- A · PEEK-A-BOO O: the bunny pops up from behind the "o", paws gripping its rim. -->
-        <span style={`color:${pal.hello}`}>Hell</span>
-        <svg viewBox="0 0 100 188" class="mx-[0.01em] inline-block h-[1.2em] w-auto" aria-hidden="true">
-          <Fragment set:html={ears(50, 88, 30)} />
-          <ellipse cx="50" cy="88" rx="38" ry="31" fill="#fff" stroke={INK} stroke-width="3.4" />
-          <Fragment set:html={face(50, 86)} />
-          <circle cx="50" cy="141" r="35.5" fill="none" stroke={pal.hello} stroke-width="22" />
-          <Fragment set:html={paw(30, 106) + paw(70, 106)} />
-        </svg>
-      </>
-    )}
-
-    {variant === 'hole' && (
-      <>
-        <!-- B · HOLE O: the "o" is a burrow; the bunny climbs out waving hello. -->
-        <span style={`color:${pal.hello}`}>Hell</span>
-        <svg viewBox="0 0 130 186" class="mx-[0.02em] inline-block h-[1.45em] w-auto align-[-0.06em]" aria-hidden="true">
-          <defs><clipPath id={`clip-${uid}`}><rect x="0" y="0" width="130" height="170" /></clipPath></defs>
-          <ellipse cx="65" cy="170" rx="58" ry="15" fill={pal.hole} />
-          <ellipse cx="65" cy="172" rx="46" ry="9" fill={INK} opacity=".35" />
-          <g clip-path={`url(#clip-${uid})`}>
-            <Fragment set:html={ears(65, 118, 30)} />
-            <path d="M33 175 Q33 140 65 140 Q97 140 97 175 Z" fill="#fff" stroke={INK} stroke-width="3.4" />
-            <ellipse cx="65" cy="118" rx="36" ry="30" fill="#fff" stroke={INK} stroke-width="3.4" />
-            <Fragment set:html={face(65, 116)} />
-          </g>
-          <g stroke={INK} stroke-width="3.2" stroke-linecap="round">
-            <path d="M99 150 Q112 138 114 122" fill="none" stroke-width="3.4" />
-            <ellipse cx="115" cy="117" rx="8" ry="7.5" fill="#fff" />
-          </g>
-          <g stroke={pal.pest} stroke-width="3.4" stroke-linecap="round">
-            <path d="M120 96 l6 -7 M124 106 l9 -3 M110 92 l1 -9" />
-          </g>
-          <Fragment set:html={paw(44, 168)} />
-        </svg>
-      </>
-    )}
-
-    {variant === 'behind' && (
-      <>
-        <!-- C · BEHIND THE LETTERS: the bunny hides behind "ll", only ears, eyes and paws showing. Letters stay fully readable. -->
-        <span style={`color:${pal.hello}`}>He</span>
-        <span class="relative inline-block" style={`color:${pal.hello}`}>
-          <svg viewBox="0 0 120 92" class="pointer-events-none absolute z-10 bottom-[0.83em] left-1/2 h-[0.7em] w-auto -translate-x-1/2" aria-hidden="true">
-            <defs><clipPath id={`clip-${uid}`}><rect x="0" y="0" width="120" height="84" /></clipPath></defs>
-            <g clip-path={`url(#clip-${uid})`}>
-              <Fragment set:html={ears(60, 90, 30, -18, 16)} />
-              <ellipse cx="60" cy="90" rx="38" ry="30" fill="#fff" stroke={INK} stroke-width="3.4" />
-              <Fragment set:html={face(60, 80)} />
-            </g>
-            <Fragment set:html={paw(43, 84) + paw(77, 84)} />
-          </svg>
-          <span class="relative">ll</span>
-        </span>
-        <span style={`color:${pal.hello}`}>o</span>
-      </>
-    )}
 
     {variant === 'side' && (
       <>

@@ -13,7 +13,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Ad landing pages, thank-you and internal review pages are noindex — keep them out.
-      filter: (page) => !page.includes('/lp/') && !page.includes('/thank-you') && !page.includes('/logos'),
+      filter: (page) => !page.includes('/lp/') && !page.includes('/thank-you'),
       // Emits <xhtml:link hreflang> pairs for each EN/AR page.
       i18n: { defaultLocale: 'en', locales: { en: 'en-AE', ar: 'ar-AE' } },
     }),
