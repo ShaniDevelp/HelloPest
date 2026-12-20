@@ -3,7 +3,7 @@
 // Duplicate per ad group (e.g. bed bugs) and match the H1 to the ad headline.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import ContactCard from '../components/ContactCard.astro';
 import StatsBand from '../components/StatsBand.astro';
 import Steps from '../components/Steps.astro';
 import Reviews from '../components/Reviews.astro';
@@ -33,7 +33,7 @@ const l = t.lp;
           <a href={whatsappLink(l.wa)} data-loc="lp_hero" target="_blank" rel="noopener" data-magnetic class="btn-wa !px-7 !py-4 text-base"><Icon name="whatsapp" class="h-5 w-5" /> {t.cta.whatsappUs}</a>
         </div>
       </div>
-      <QuoteForm heading={l.form} id="lp-quote" />
+      <ContactCard heading={l.form} waText={l.wa} id="lp-quote" loc="lp_card" />
     </div>
   </section>
 

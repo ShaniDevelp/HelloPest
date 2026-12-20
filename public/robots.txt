@@ -1,8 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /lp/
-Disallow: /thank-you
 Disallow: /ar/lp/
-Disallow: /ar/thank-you
 
 Sitemap: https://www.hellopest.ae/sitemap-index.xml

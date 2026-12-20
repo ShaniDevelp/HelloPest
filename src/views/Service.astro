@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import QuoteForm from '../components/QuoteForm.astro';
+import ContactCard from '../components/ContactCard.astro';
 import ServiceRows from '../components/ServiceRows.astro';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
@@ -47,7 +47,7 @@ const url = path(`/services/${s.slug}`);
         </div>
       </div>
       <div data-reveal class="lg:sticky lg:top-28">
-        <QuoteForm defaultService={s.slug} heading={T.quote(s.name)} />
+        <ContactCard heading={T.quote(s.name)} waText={T.wa(s.name)} loc="service_card" />
       </div>
     </div>
   </section>

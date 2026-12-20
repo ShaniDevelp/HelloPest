@@ -22,13 +22,13 @@ const services: { slug: string; en: ServiceText; ar: ServiceText }[] = [
       chip: 'Cockroaches',
       short: 'Gel baiting and targeted spray that clears German and American cockroaches from kitchens and drains.',
       title: 'Cockroach Control in Dubai & UAE | Same-Day Service',
-      description: 'Fast, odourless cockroach treatment for apartments, villas and restaurants across the UAE. Dubai Municipality approved. Free quote in minutes.',
+      description: 'Fast, odourless cockroach treatment for apartments, villas and restaurants across the UAE. Free quote in minutes.',
       signs: ['Droppings like ground pepper in cabinets', 'Musty smell in the kitchen', 'Egg cases behind appliances', 'Sightings at night near drains'],
       process: ['Inspection of kitchen, bathrooms and drains', 'Gel bait in cracks and hinges', 'Residual spray at entry points', 'Follow-up visit after 2–3 weeks'],
       faqs: [
         { q: 'Do I need to leave my home?', a: 'For gel treatment, no. For spray treatment, we recommend leaving for 2–3 hours and ventilating afterwards.' },
         { q: 'How long until the cockroaches are gone?', a: 'Most homes see a sharp drop within 3–5 days. The follow-up visit removes newly hatched nymphs.' },
-        { q: 'Is the treatment safe for kids and pets?', a: 'We use Dubai Municipality approved, low-toxicity products and give clear re-entry instructions.' },
+        { q: 'Is the treatment safe for kids and pets?', a: 'We use low-toxicity products and give clear re-entry instructions.' },
       ],
     },
     ar: {
@@ -36,13 +36,13 @@ const services: { slug: string; en: ServiceText; ar: ServiceText }[] = [
       chip: 'صراصير',
       short: 'طُعم جل ورش موجّه يقضي على الصراصير الألمانية والأمريكية في المطابخ والمصارف.',
       title: 'مكافحة الصراصير في دبي والإمارات | خدمة في نفس اليوم',
-      description: 'علاج سريع وبدون رائحة للصراصير في الشقق والفلل والمطاعم في جميع أنحاء الإمارات. معتمد من بلدية دبي. عرض سعر مجاني خلال دقائق.',
+      description: 'علاج سريع وبدون رائحة للصراصير في الشقق والفلل والمطاعم في جميع أنحاء الإمارات. عرض سعر مجاني خلال دقائق.',
       signs: ['فضلات تشبه الفلفل المطحون داخل الخزائن', 'رائحة عفنة في المطبخ', 'أكياس بيض خلف الأجهزة', 'ظهورها ليلاً قرب المصارف'],
       process: ['فحص المطبخ والحمامات والمصارف', 'وضع طُعم الجل في الشقوق والمفصلات', 'رش وقائي عند نقاط الدخول', 'زيارة متابعة بعد 2–3 أسابيع'],
       faqs: [
         { q: 'هل يجب أن أغادر المنزل؟', a: 'في العلاج بالجل لا داعي لذلك. أما في العلاج بالرش فننصح بالمغادرة لمدة 2–3 ساعات ثم تهوية المكان.' },
         { q: 'متى تختفي الصراصير؟', a: 'تلاحظ معظم المنازل انخفاضاً كبيراً خلال 3–5 أيام، وتقضي زيارة المتابعة على الحوريات حديثة الفقس.' },
-        { q: 'هل العلاج آمن للأطفال والحيوانات الأليفة؟', a: 'نستخدم منتجات منخفضة السمية معتمدة من بلدية دبي، ونقدّم تعليمات واضحة لموعد العودة.' },
+        { q: 'هل العلاج آمن للأطفال والحيوانات الأليفة؟', a: 'نستخدم منتجات منخفضة السمية، ونقدّم تعليمات واضحة لموعد العودة.' },
       ],
     },
   },
@@ -230,13 +230,11 @@ const testimonials = {
 
 const homeFaqs = {
   en: [
-    { q: 'Are you approved by Dubai Municipality?', a: `Yes. We are licensed by the Dubai Municipality Public Health Pest Control Section (licence ${site.dmLicense}) and use only approved products.` },
     { q: 'Do you offer same-day service?', a: 'Yes, in most areas of Dubai, Sharjah and Abu Dhabi if you book before 2pm.' },
     { q: 'Is there a warranty?', a: 'Every treatment includes a service warranty. If pests return within the warranty period, we re-treat free of charge.' },
     { q: 'How do I pay?', a: 'Card, bank transfer or cash after the service.' },
   ],
   ar: [
-    { q: 'هل أنتم معتمدون من بلدية دبي؟', a: `نعم، نحن مرخّصون من قسم مكافحة آفات الصحة العامة في بلدية دبي (ترخيص رقم ${site.dmLicense}) ونستخدم منتجات معتمدة فقط.` },
     { q: 'هل تقدمون الخدمة في نفس اليوم؟', a: 'نعم، في معظم مناطق دبي والشارقة وأبوظبي عند الحجز قبل الساعة 2 ظهراً.' },
     { q: 'هل يوجد ضمان؟', a: 'كل علاج يشمل ضمان خدمة. إذا عادت الحشرات خلال فترة الضمان، نعيد العلاج مجاناً.' },
     { q: 'كيف أدفع؟', a: 'بالبطاقة أو التحويل البنكي أو نقداً بعد الخدمة.' },

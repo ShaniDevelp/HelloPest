@@ -1,0 +1,30 @@
+---
+// Contact box shown where a quote form would be: WhatsApp, call or email. No form, nothing stored.
+import Icon from './Icon.astro';
+import { site, whatsappLink } from '../config';
+import { useI18n } from '../i18n';
+
+interface Props { heading?: string; waText?: string; id?: string; loc?: string; class?: string }
+const { t } = useI18n(Astro.url);
+const { heading = t.card.heading, waText = t.waDefault, id = 'contact-card', loc = 'card', class: cls = '' } = Astro.props;
+---
+<div id={id} class:list={['rounded-[2rem] border border-line bg-white p-6 shadow-[0_30px_80px_-40px_rgba(20,23,26,.35)] md:p-8', cls]}>
+  <div class="flex items-center justify-between gap-4">
+    <p class="font-display text-2xl font-bold tracking-[-0.03em]">{heading}</p>
+    <span class="flex shrink-0 items-center gap-1.5 rounded-full bg-whatsapp/15 px-3 py-1 text-xs font-semibold text-ink"><span class="h-1.5 w-1.5 animate-pulse rounded-full bg-whatsapp"></span>{t.card.online}</span>
+  </div>
+
+  <div class="mt-6 grid gap-3">
+    <a href={whatsappLink(waText)} data-loc={loc} target="_blank" rel="noopener" class="btn-wa w-full !py-4 text-base">
+      <Icon name="whatsapp" class="h-5 w-5" /> {t.cta.whatsappUs}
+    </a>
+    <a href={site.phoneHref} data-loc={loc} class="btn-ink w-full !py-4 text-base">
+      <Icon name="phone" class="h-5 w-5" /> {t.cta.call} <span dir="ltr">{site.phoneDisplay}</span>
+    </a>
+    <a href={`mailto:${site.email}`} data-loc={loc} class="btn-ghost w-full !py-3.5 text-[15px]">
+      <Icon name="mail" class="h-5 w-5" /> <span dir="ltr">{site.email}</span>
+    </a>
+  </div>
+
+  <p class="mt-5 text-center text-sm text-ink-600">{t.card.note}</p>
+</div>
