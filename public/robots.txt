@@ -5,4 +5,4 @@ Disallow: /thank-you
 Disallow: /ar/lp/
 Disallow: /ar/thank-you
 
-Sitemap: https://www.example.ae/sitemap-index.xml
+Sitemap: https://www.hellopest.ae/sitemap-index.xml

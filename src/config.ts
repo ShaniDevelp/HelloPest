@@ -4,7 +4,7 @@
 
 export const site = {
   name: 'Hello Pest',
-  url: 'https://www.example.ae', // TODO: real domain (also in astro.config.mjs + robots.txt)
+  url: 'https://www.hellopest.ae', // also in astro.config.mjs + robots.txt
   phoneDisplay: '+971 55 698 5458',
   phoneHref: 'tel:+971556985458',
   whatsapp: '971556985458', // digits only, no +

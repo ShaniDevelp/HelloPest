@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // TODO: replace with the real production domain before launch.
-const SITE = 'https://www.example.ae';
+const SITE = 'https://www.hellopest.ae';
 
 export default defineConfig({
   site: SITE,
