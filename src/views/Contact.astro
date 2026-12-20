@@ -7,7 +7,7 @@ import { useI18n } from '../i18n';
 
 const { lang, t, path } = useI18n(Astro.url);
 const k = t.contact;
-const mapSrc = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=15&hl=${lang}&output=embed`;
+const mapSrc = `https://www.google.com/maps?q=${site.geo.lat},${site.geo.lng}&z=14&hl=${lang}&output=embed`;
 const channels = [
   { icon: 'whatsapp', label: k.whatsapp, value: k.fastest, href: whatsappLink(t.waDefault), ext: true, ltr: false, tone: 'bg-whatsapp text-ink-900' },
   { icon: 'phone', label: k.call, value: site.phoneDisplay, href: site.phoneHref, ext: false, ltr: true, tone: 'bg-ink text-white' },
