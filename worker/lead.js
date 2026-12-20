@@ -1,16 +1,16 @@
-// Cloudflare Pages Function: POST /api/lead
-// Receives the quote form, forwards the lead to a webhook, redirects to /thank-you.
+// POST /api/lead: receives the quote form, forwards the lead to a webhook, redirects to /thank-you.
 //
-// Env vars (Cloudflare Pages → Settings → Environment variables):
+// Secret (Workers & Pages → hellopest → Settings → Variables and Secrets):
 //   LEAD_WEBHOOK_URL  — e.g. a Google Apps Script web app that appends rows to a Sheet,
 //                       a Zapier/Make hook, or a CRM endpoint. Receives JSON.
+// Every lead is also written to the Worker logs (Observability), so none is lost if the webhook fails.
 
 const FIELDS = [
   'name', 'phone', 'service', 'property', 'area', 'lang',
   'gclid', 'gbraid', 'wbraid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'landing', 'page',
 ];
 
-export async function onRequestPost({ request, env }) {
+export async function handleLead(request, env) {
   const form = await request.formData();
   const back = (path) => Response.redirect(new URL(path, request.url).toString(), 303);
 
@@ -30,18 +30,18 @@ export async function onRequestPost({ request, env }) {
   lead.submitted_at = new Date().toISOString();
   lead.ip_country = request.headers.get('cf-ipcountry') || '';
 
+  console.log('LEAD', JSON.stringify(lead));
   if (env.LEAD_WEBHOOK_URL) {
     try {
-      await fetch(env.LEAD_WEBHOOK_URL, {
+      const res = await fetch(env.LEAD_WEBHOOK_URL, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(lead),
       });
+      if (!res.ok) console.error('Lead webhook failed', res.status, JSON.stringify(lead));
     } catch (err) {
-      console.error('Lead webhook failed', err, lead);
+      console.error('Lead webhook failed', String(err), JSON.stringify(lead));
     }
-  } else {
-    console.log('LEAD (no webhook configured)', lead);
   }
 
   return back(thanks);

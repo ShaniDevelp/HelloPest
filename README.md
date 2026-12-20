@@ -2,7 +2,7 @@
 
 Lead-generation site for a UAE pest control company. Built for SEO and Google Ads conversion.
 
-Stack: Astro 5 (static) · Tailwind CSS 4 · Cloudflare Pages + Pages Functions.
+Stack: Astro 5 (static) · Tailwind CSS 4 · Cloudflare Workers (static assets + a small form Worker).
 
 ## Run
 
@@ -12,10 +12,10 @@ npm run dev        # http://localhost:4321
 npm run build      # outputs to dist/
 ```
 
-The quote form posts to `/api/lead` (Cloudflare Pages Function in `functions/`). It does not run under `astro dev`. To test it locally:
+The quote form posts to `/api/lead`, handled by the Worker in `worker/`. It does not run under `astro dev`. To test it locally:
 
 ```bash
-npm run build && npx wrangler pages dev dist
+npm run build && npx wrangler dev
 ```
 
 ## Pages
@@ -35,7 +35,7 @@ npm run build && npx wrangler pages dev dist
 1. `src/config.ts` — brand, phone, WhatsApp, address, DM licence, GTM ID, rating, testimonials.
 2. Domain in `src/config.ts`, `astro.config.mjs`, `public/robots.txt`.
 3. Add `public/og.jpg` (1200×630).
-4. Cloudflare Pages env var `LEAD_WEBHOOK_URL` (Google Sheet via Apps Script, Zapier, or CRM).
+4. Worker secret `LEAD_WEBHOOK_URL` (see “Form leads” below).
 5. Cookie/consent banner that calls `gtag('consent', 'update', …)`.
 
 ## Tracking (GTM)
@@ -48,19 +48,38 @@ dataLayer events pushed by the site:
 
 Form leads also carry `gclid` / `gbraid` / `wbraid` / UTM / landing page (stored 90 days in localStorage), ready for offline conversion import into Google Ads.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers)
 
-Workers & Pages → Create → Pages → Connect to Git → this repo.
+Worker `hellopest`, connected to this repo with Workers Builds: every push to `main` builds (`npm run build`) and deploys (`npx wrangler deploy`, config in `wrangler.jsonc`). Static pages come from `dist/`; only `/api/*` runs the Worker code.
 
-| Setting | Value |
-|---|---|
-| Framework preset | Astro |
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Env var | `NODE_VERSION` = `20` |
-| Env var | `LEAD_WEBHOOK_URL` = where form leads are sent |
+Domains: Workers & Pages → hellopest → Domains → add `hellopest.ae` and `www.hellopest.ae`. Redirect the bare domain to www (Rules → Redirect Rules → “Redirect from root to WWW”).
 
-The `functions/` folder (form backend at `/api/lead`) deploys automatically. Every push to `main` redeploys.
+## Form leads
+
+`/api/lead` validates the form, logs every lead to the Worker logs (hellopest → Observability), and POSTs it as JSON to `LEAD_WEBHOOK_URL`.
+
+Google Sheet setup:
+
+1. New Google Sheet → Extensions → Apps Script → paste the script below → Save.
+2. Deploy → New deployment → Web app · Execute as: Me · Who has access: Anyone → Deploy → copy the `/exec` URL.
+3. Cloudflare → Workers & Pages → hellopest → Settings → Variables and Secrets → Add → Type **Secret**, name `LEAD_WEBHOOK_URL`, value = that URL → Deploy.
+
+```js
+const NOTIFY = ''; // optional: email address to alert on every lead
+
+function doPost(e) {
+  const lead = JSON.parse(e.postData.contents);
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  const cols = ['submitted_at', 'name', 'phone', 'service', 'property', 'area', 'lang', 'page',
+    'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'gclid', 'gbraid', 'wbraid', 'landing', 'ip_country'];
+  if (sheet.getLastRow() === 0) sheet.appendRow(cols);
+  // Leading ' keeps phone numbers as text so Sheets doesn't drop the 0.
+  sheet.appendRow(cols.map((c) => (c === 'phone' ? "'" : '') + (lead[c] || '')));
+  if (NOTIFY) MailApp.sendEmail(NOTIFY, `New lead: ${lead.name} (${lead.service})`,
+    cols.map((c) => `${c}: ${lead[c] || ''}`).join('\n'));
+  return ContentService.createTextOutput('ok');
+}
+```
 
 ## Languages
 
