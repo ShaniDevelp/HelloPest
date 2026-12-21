@@ -18,8 +18,6 @@ export const site = {
   geo: { lat: 25.1655, lng: 55.4085 }, // International City
   openingHoursSpec: { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '08:00', closes: '22:00' },
   gtmId: '', // TODO: 'GTM-XXXXXXX' — leave empty to disable tracking in dev
-  googleRating: '4.9', // TODO: real Google rating, or remove from UI
-  googleReviewCount: '300+', // TODO
   homesTreated: '12000', // TODO: real figure
 };
 

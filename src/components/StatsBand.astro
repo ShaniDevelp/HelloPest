@@ -4,16 +4,15 @@ import { useI18n } from '../i18n';
 const { t } = useI18n(Astro.url);
 
 const stats = [
-  { value: site.googleRating, suffix: '★', label: t.stats.rating },
   { value: site.homesTreated, suffix: '+', label: t.stats.homes },
   { value: '90', suffix: t.stats.warrantySuffix, label: t.stats.warranty },
-  { value: '7', suffix: '', label: t.stats.emirates },
+  { value: '7', suffix: '', label: t.stats.days },
 ];
 ---
 <section class="border-y border-ink/10 bg-white">
-  <dl class="wrap grid grid-cols-2 lg:grid-cols-4">
+  <dl class="wrap grid sm:grid-cols-3">
     {stats.map((s, i) => (
-      <div data-reveal class:list={['py-10 md:py-14', i % 2 === 1 && 'border-s border-ink/10 ps-6 md:ps-10', i >= 2 && 'border-t border-ink/10 lg:border-t-0', i === 2 && 'lg:border-s lg:ps-10']}>
+      <div data-reveal class:list={['py-10 md:py-14', i > 0 && 'border-t border-ink/10 sm:border-s sm:border-t-0 sm:ps-8 md:ps-10']}>
         <dd class="font-display text-[clamp(2.5rem,5vw,4rem)] font-bold leading-none tracking-[-0.04em] text-ink">
           <span data-count={s.value}>{Number(s.value).toLocaleString('en-US', { maximumFractionDigits: 1, minimumFractionDigits: s.value.includes('.') ? 1 : 0 })}</span><span class="text-blue">{s.suffix}</span>
         </dd>

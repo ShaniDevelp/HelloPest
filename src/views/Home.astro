@@ -6,7 +6,6 @@ import StatsBand from '../components/StatsBand.astro';
 import ServiceRows from '../components/ServiceRows.astro';
 import PestPicker from '../components/PestPicker.astro';
 import Steps from '../components/Steps.astro';
-import Reviews from '../components/Reviews.astro';
 import Faq from '../components/Faq.astro';
 import BigCta from '../components/BigCta.astro';
 import { site, whatsappLink } from '../config';
@@ -36,7 +35,6 @@ const icons = ['shield', 'leaf', 'clock'] as const;
           <a href={site.phoneHref} data-loc="hero" data-magnetic class="btn-ghost !px-7 !py-4 text-base"><Icon name="phone" class="h-5 w-5" /> <span dir="ltr">{site.phoneDisplay}</span></a>
         </div>
         <div data-reveal class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[15px] text-ink-600">
-          <span class="flex items-center gap-2"><span class="flex text-sun">{[1, 2, 3, 4, 5].map(() => <Icon name="star" class="h-4 w-4" />)}</span><strong class="text-ink">{site.googleRating}</strong> Google</span>
           <span set:html={h.heroWarranty} class="[&_strong]:text-ink" />
           <span>{t.hoursShort}</span>
         </div>
@@ -87,7 +85,6 @@ const icons = ['shield', 'leaf', 'clock'] as const;
   </section>
 
   <Steps />
-  <Reviews />
   <Faq items={c.homeFaqs} />
   <StatsBand />
   <BigCta />

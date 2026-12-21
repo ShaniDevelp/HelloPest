@@ -31,5 +31,5 @@ export const serviceSchema = (s: { name: string; description: string }, path: st
   inLanguage,
   url: `${site.url}${path}`,
   provider: { '@id': `${site.url}/#business` },
-  areaServed: { '@type': 'Country', name: 'United Arab Emirates' },
+  areaServed: { '@type': 'City', name: 'Dubai' },
 });

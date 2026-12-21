@@ -48,7 +48,7 @@ const localBusiness = {
     addressCountry: site.address.country,
   },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-  areaServed: areaNamesEn.map((name) => ({ '@type': 'City', name })),
+  areaServed: [{ '@type': 'City', name: 'Dubai' }, ...areaNamesEn.map((name) => ({ '@type': 'Place', name: `${name}, Dubai` }))],
   openingHoursSpecification: {
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: site.openingHoursSpec.days,
