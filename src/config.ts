@@ -16,7 +16,7 @@ export const site = {
     country: 'AE',
   },
   geo: { lat: 25.1655, lng: 55.4085 }, // International City
-  openingHoursSpec: { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '08:00', closes: '22:00' },
+  openingHoursSpec: { days: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'], opens: '00:00', closes: '23:59' },
   gtmId: '', // TODO: 'GTM-XXXXXXX' — leave empty to disable tracking in dev
   homesTreated: '12000', // TODO: real figure
 };
