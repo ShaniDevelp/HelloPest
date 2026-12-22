@@ -129,7 +129,7 @@ const en = {
     storyKicker: 'Our story',
     p1Lead: '7+ years of experience in the pest control business.',
     p1: 'Every member of our team is a highly skilled professional, so the service you receive is high quality, safe and effective.',
-    p2: 'We provide <strong>commercial & industrial pest control</strong> in Dubai, and our team is ready <strong>24/7</strong> to handle emergency pest control and disinfection.',
+    p2: 'We provide <strong>residential, commercial & industrial pest control</strong> in Dubai, and our team is ready <strong>24/7</strong> to handle emergency pest control and disinfection.',
     p3: 'Our prices are the lowest, but we never compromise on quality and safety. You get professional, high-standard pest extermination, disinfection and sterilisation services.',
     valuesKicker: 'What we stand for', valuesTitle: 'Four promises on every job.',
     values: [
@@ -290,7 +290,7 @@ const ar: Dict = {
     storyKicker: 'قصتنا',
     p1Lead: 'أكثر من 7 سنوات من الخبرة في مجال مكافحة الحشرات.',
     p1: 'كل فرد في فريقنا محترف ذو مهارة عالية، لتحصل على خدمة عالية الجودة وآمنة وفعّالة.',
-    p2: 'نقدم <strong>خدمات مكافحة الحشرات التجارية والصناعية</strong> في دبي، وفريقنا جاهز <strong>على مدار الساعة طوال أيام الأسبوع</strong> للتعامل مع حالات مكافحة الحشرات والتعقيم الطارئة.',
+    p2: 'نقدم <strong>خدمات مكافحة الحشرات السكنية والتجارية والصناعية</strong> في دبي، وفريقنا جاهز <strong>على مدار الساعة طوال أيام الأسبوع</strong> للتعامل مع حالات مكافحة الحشرات والتعقيم الطارئة.',
     p3: 'أسعارنا هي الأقل، لكننا لا نتنازل أبداً عن الجودة والسلامة. نقدم لك خدمات احترافية عالية المستوى في إبادة الحشرات والتطهير والتعقيم.',
     valuesKicker: 'مبادئنا', valuesTitle: 'أربعة وعود في كل مهمة.',
     values: [
