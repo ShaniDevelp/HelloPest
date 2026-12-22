@@ -10,6 +10,7 @@ const { lang, t, path } = useI18n(Astro.url);
 
 const nav = [
   { href: path('/services'), label: t.nav.services },
+  { href: path('/commercial'), label: t.nav.commercial },
   { href: path('/about'), label: t.nav.about },
   { href: path('/contact'), label: t.nav.contact },
 ];
@@ -52,10 +53,45 @@ const switchHref = localePath(otherLang, neutralPath(Astro.url.pathname));
            class="rounded-full border border-ink/15 px-3.5 py-2 text-sm font-semibold text-ink transition hover:border-ink/40">
           {t.switchTo}
         </a>
-        <a href={whatsappLink(t.waDefault)} data-loc="header" target="_blank" rel="noopener" class="btn-wa !px-4 !py-2.5 text-sm sm:!px-5">
+        <a href={whatsappLink(t.waDefault)} data-loc="header" target="_blank" rel="noopener" class="btn-wa !hidden !px-5 !py-2.5 text-sm sm:!inline-flex">
           <Icon name="whatsapp" class="h-4 w-4" /><span class="hidden sm:inline">{t.cta.whatsappUs}</span><span class="sm:hidden">{t.cta.chat}</span>
         </a>
+        {!minimal && (
+          <button type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" aria-label={t.nav.menu}
+                  class="group/m flex h-10 w-10 items-center justify-center rounded-full border border-ink/15 text-ink transition hover:border-ink/40 md:hidden">
+            <svg class="h-5 w-5 group-aria-expanded/m:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+            <svg class="hidden h-5 w-5 group-aria-expanded/m:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        )}
       </div>
     </div>
+    {!minimal && (
+      <nav id="mobile-menu" data-menu hidden class="border-t border-line md:hidden" aria-label="Mobile">
+        <ul class="wrap py-3">
+          {[{ href: path('/'), label: t.nav.home }, ...nav].map((n) => (
+            <li class="border-b border-ink/10 last:border-0">
+              <a href={n.href} class:list={['flex items-center justify-between py-4 font-display text-xl font-bold tracking-[-0.02em]', current === n.href ? 'text-blue' : 'text-ink']}>
+                {n.label}<Icon name="arrow" class="h-5 w-5 text-ink/40" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="wrap pb-5">
+          <a href={site.phoneHref} data-loc="mobile_menu" class="btn-ink w-full justify-center"><Icon name="phone" class="h-4 w-4" /><span dir="ltr">{site.phoneDisplay}</span></a>
+        </div>
+      </nav>
+    )}
   </div>
 </header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-btn]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (btn && menu) {
+    const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); menu.hidden = !open; };
+    btn.addEventListener('click', () => set(menu.hidden));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    window.addEventListener('scroll', () => { if (!menu.hidden && window.scrollY > 200) set(false); }, { passive: true });
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  }
+</script>
