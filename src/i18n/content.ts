@@ -1,6 +1,7 @@
 // Bilingual content: services, FAQs, select options.
 // Select options keep an English `value` so leads arrive in one language.
 import { site } from '../config';
+import { sectors, type Sector } from './sectors';
 
 type ServiceText = {
   name: string;
@@ -193,6 +194,130 @@ const services: { slug: string; en: ServiceText; ar: ServiceText }[] = [
       ],
     },
   },
+  {
+    slug: 'ant-control',
+    en: {
+      name: 'Ant Control',
+      chip: 'Ants',
+      short: 'Colony-targeted baiting that wipes out ghost, pharaoh and carpenter ants at the source.',
+      title: 'Ant Control in Dubai | Same-Day Service',
+      description: 'Get rid of ants in your kitchen, bathroom or garden. Colony baiting for apartments and villas across Dubai, with warranty. Call or WhatsApp.',
+      signs: ['Trails of tiny ants along counters and skirting', 'Ants in sugar, pet food or the bin', 'Small piles of soil or sand near cracks', 'Winged ants indoors in warm months'],
+      process: ['Trace trails back to nests and entry points', 'Slow-acting bait the workers carry to the colony', 'Barrier treatment at doors, pipes and cracks', 'Follow-up check after 2 weeks'],
+      faqs: [
+        { q: 'Why not just spray the ants I can see?', a: 'Spraying kills the workers but can split the colony into new nests. Baiting lets the ants carry the treatment back and wipe out the queen.' },
+        { q: 'How long does it take?', a: 'Activity usually drops within a few days, and most colonies are gone within 1–2 weeks.' },
+        { q: 'Is it safe in the kitchen?', a: 'Yes. Baits go into cracks and closed stations, out of reach of kids and pets.' },
+      ],
+    },
+    ar: {
+      name: 'مكافحة النمل',
+      chip: 'نمل',
+      short: 'طُعوم تستهدف المستعمرة وتقضي على النمل الشبح والفرعوني والنجار من المصدر.',
+      title: 'مكافحة النمل في دبي | خدمة في نفس اليوم',
+      description: 'تخلّص من النمل في المطبخ أو الحمام أو الحديقة. طُعوم للمستعمرات في الشقق والفلل في جميع أنحاء دبي، مع ضمان. اتصل أو راسلنا على واتساب.',
+      signs: ['خطوط من النمل الصغير على الأسطح والحواف', 'نمل في السكر أو طعام الحيوانات أو سلة المهملات', 'أكوام صغيرة من التراب أو الرمل قرب الشقوق', 'نمل مجنّح داخل المنزل في الأشهر الحارة'],
+      process: ['تتبّع خطوط النمل حتى الأعشاش ونقاط الدخول', 'طُعم بطيء المفعول ينقله النمل إلى المستعمرة', 'معالجة حاجزة عند الأبواب والأنابيب والشقوق', 'فحص متابعة بعد أسبوعين'],
+      faqs: [
+        { q: 'لماذا لا نرش النمل الظاهر فقط؟', a: 'الرش يقتل النمل العامل لكنه قد يقسم المستعمرة إلى أعشاش جديدة. أما الطُعم فينقله النمل إلى المستعمرة ويقضي على الملكة.' },
+        { q: 'كم يستغرق العلاج؟', a: 'ينخفض النشاط عادةً خلال أيام قليلة، وتختفي معظم المستعمرات خلال أسبوع إلى أسبوعين.' },
+        { q: 'هل العلاج آمن في المطبخ؟', a: 'نعم. توضع الطُعوم في الشقوق ومحطات مغلقة بعيداً عن متناول الأطفال والحيوانات الأليفة.' },
+      ],
+    },
+  },
+  {
+    slug: 'lizard-control',
+    en: {
+      name: 'Lizard Control',
+      chip: 'Lizards',
+      short: 'Humane gecko and lizard control: we remove the insects they feed on and seal their way in.',
+      title: 'Lizard Control in Dubai | Geckos & House Lizards',
+      description: 'Geckos on your walls? Lizard control for apartments and villas across Dubai: insect treatment, entry-point sealing and repellent. Call or WhatsApp.',
+      signs: ['Geckos on walls and ceilings at night', 'Small droppings with a white tip', 'Lizards near lights, AC units and windows', 'Lots of insects around outdoor lights'],
+      process: ['Inspection of entry points, gaps and lighting', 'Treatment of the insects lizards feed on', 'Sealing gaps around doors, windows and pipes', 'Repellent in hiding spots and advice to keep them out'],
+      faqs: [
+        { q: 'Are house geckos dangerous?', a: "No, but their droppings are unhygienic and most people don't want them indoors." },
+        { q: 'Do you kill the lizards?', a: 'We focus on removing their food and blocking entry, so lizards leave and stay out.' },
+        { q: 'Will they come back?', a: 'Much less likely once insects are controlled and gaps are sealed. Your warranty covers a re-visit.' },
+      ],
+    },
+    ar: {
+      name: 'مكافحة السحالي',
+      chip: 'سحالي',
+      short: 'مكافحة إنسانية للأبراص والسحالي: نزيل الحشرات التي تتغذى عليها ونسد طرق دخولها.',
+      title: 'مكافحة السحالي في دبي | الأبراص والسحالي المنزلية',
+      description: 'أبراص على جدرانك؟ مكافحة السحالي للشقق والفلل في جميع أنحاء دبي: علاج الحشرات وسد نقاط الدخول ومواد طاردة. اتصل أو راسلنا على واتساب.',
+      signs: ['أبراص على الجدران والأسقف ليلاً', 'فضلات صغيرة ذات طرف أبيض', 'سحالي قرب الأضواء ووحدات التكييف والنوافذ', 'كثرة الحشرات حول الأضواء الخارجية'],
+      process: ['فحص نقاط الدخول والفتحات والإضاءة', 'علاج الحشرات التي تتغذى عليها السحالي', 'سد الفتحات حول الأبواب والنوافذ والأنابيب', 'مواد طاردة في أماكن الاختباء ونصائح لإبعادها'],
+      faqs: [
+        { q: 'هل الأبراص المنزلية خطيرة؟', a: 'لا، لكن فضلاتها غير صحية ولا يرغب معظم الناس بوجودها داخل المنزل.' },
+        { q: 'هل تقتلون السحالي؟', a: 'نركّز على إزالة غذائها ومنع دخولها، فتغادر السحالي ولا تعود.' },
+        { q: 'هل ستعود مرة أخرى؟', a: 'يقل ذلك كثيراً بعد مكافحة الحشرات وسد الفتحات، والضمان يشمل زيارة إضافية.' },
+      ],
+    },
+  },
+  {
+    slug: 'snake-scorpion-control',
+    en: {
+      name: 'Snake & Scorpion Control',
+      chip: 'Snakes & scorpions',
+      short: 'Safe removal and prevention for villas near desert and garden areas.',
+      title: 'Snake & Scorpion Control in Dubai | Villas & Gardens',
+      description: 'Snake and scorpion control for villas and compounds in Dubai. Inspection, safe removal, perimeter treatment and prevention advice. Call or WhatsApp now.',
+      signs: ['Scorpions in shoes, garages or under stones', 'Shed snake skin in the garden', 'Holes and burrows near walls and plants', 'Villa backing onto open desert or construction'],
+      process: ['Inspection of garden, walls, drains and storage', 'Safe removal by trained technicians', 'Perimeter treatment against scorpions and their prey', 'Sealing gaps and advice to keep the garden clear'],
+      faqs: [
+        { q: 'I found a snake at home. What do I do?', a: "Keep kids and pets away, don't try to catch it, and call or WhatsApp us straight away." },
+        { q: 'Can you stop scorpions coming back?', a: 'Perimeter treatment, sealing gaps and clearing debris greatly reduce scorpions. We advise on what to change in the garden.' },
+        { q: 'Is the treatment safe for my garden?', a: 'Yes. We use targeted products around the perimeter and hiding spots, not blanket spraying.' },
+      ],
+    },
+    ar: {
+      name: 'مكافحة الثعابين والعقارب',
+      chip: 'ثعابين وعقارب',
+      short: 'إزالة آمنة ووقاية للفلل القريبة من الصحراء والحدائق.',
+      title: 'مكافحة الثعابين والعقارب في دبي | فلل وحدائق',
+      description: 'مكافحة الثعابين والعقارب للفلل والمجمعات السكنية في دبي. فحص وإزالة آمنة ومعالجة محيطية ونصائح وقائية. اتصل أو راسلنا على واتساب الآن.',
+      signs: ['عقارب في الأحذية أو المرآب أو تحت الحجارة', 'جلد ثعبان منسلخ في الحديقة', 'ثقوب وجحور قرب الجدران والنباتات', 'فيلا مطلة على صحراء مفتوحة أو موقع بناء'],
+      process: ['فحص الحديقة والجدران والمصارف والمخازن', 'إزالة آمنة على يد فنيين مدرّبين', 'معالجة محيطية ضد العقارب وفرائسها', 'سد الفتحات ونصائح للحفاظ على نظافة الحديقة'],
+      faqs: [
+        { q: 'وجدت ثعباناً في المنزل، ماذا أفعل؟', a: 'أبعد الأطفال والحيوانات الأليفة، ولا تحاول الإمساك به، واتصل بنا أو راسلنا على واتساب فوراً.' },
+        { q: 'هل يمكن منع عودة العقارب؟', a: 'المعالجة المحيطية وسد الفتحات وإزالة المخلفات تقلل العقارب كثيراً، وننصحك بما يجب تغييره في الحديقة.' },
+        { q: 'هل العلاج آمن لحديقتي؟', a: 'نعم. نستخدم منتجات موجّهة حول المحيط وأماكن الاختباء، وليس رشاً شاملاً.' },
+      ],
+    },
+  },
+  {
+    slug: 'bird-control',
+    en: {
+      name: 'Bird Control',
+      chip: 'Pigeons & birds',
+      short: 'Pigeon netting, spikes and cleaning for balconies, rooftops and AC units.',
+      title: 'Pigeon & Bird Control in Dubai | Balcony Netting',
+      description: 'Stop pigeons nesting on your balcony or AC units. Bird netting, spikes and droppings cleaning for apartments, villas and buildings across Dubai.',
+      signs: ['Pigeons nesting on balconies or behind AC units', 'Droppings on windows, railings and cars', 'Noise and feathers early in the morning', 'Gutters or drains blocked by nests'],
+      process: ['Survey of balconies, ledges and rooftop', 'Nest and droppings removal with disinfection', 'Netting, spikes or wire fitted to the area', 'Check-up visit to make sure birds stay out'],
+      faqs: [
+        { q: 'Does netting harm the birds?', a: "No. Netting and spikes only stop birds landing and nesting. It's a humane way to keep them off." },
+        { q: 'Will netting spoil my balcony view?', a: "We use fine, UV-stable netting that's hard to see from inside." },
+        { q: 'Do you clean the droppings?', a: 'Yes. We remove nests and droppings and disinfect the area before fitting.' },
+      ],
+    },
+    ar: {
+      name: 'مكافحة الطيور',
+      chip: 'حمام وطيور',
+      short: 'شبك وأشواك للحمام وتنظيف الشرفات والأسطح ووحدات التكييف.',
+      title: 'مكافحة الحمام والطيور في دبي | شبك للشرفات',
+      description: 'امنع الحمام من التعشيش على شرفتك أو وحدات التكييف. شبك وأشواك للطيور وتنظيف الفضلات للشقق والفلل والمباني في جميع أنحاء دبي.',
+      signs: ['حمام يعشش في الشرفات أو خلف وحدات التكييف', 'فضلات على النوافذ والدرابزين والسيارات', 'ضوضاء وريش في الصباح الباكر', 'انسداد المزاريب أو المصارف بسبب الأعشاش'],
+      process: ['معاينة الشرفات والحواف والسطح', 'إزالة الأعشاش والفضلات مع التعقيم', 'تركيب شبك أو أشواك أو أسلاك في المكان', 'زيارة متابعة للتأكد من ابتعاد الطيور'],
+      faqs: [
+        { q: 'هل يؤذي الشبك الطيور؟', a: 'لا. الشبك والأشواك تمنع الطيور من الهبوط والتعشيش فقط، وهي طريقة إنسانية لإبعادها.' },
+        { q: 'هل سيحجب الشبك إطلالة الشرفة؟', a: 'نستخدم شبكاً رفيعاً مقاوماً للأشعة فوق البنفسجية يصعب رؤيته من الداخل.' },
+        { q: 'هل تنظفون الفضلات؟', a: 'نعم. نزيل الأعشاش والفضلات ونعقّم المكان قبل التركيب.' },
+      ],
+    },
+  },
 ];
 
 const areas = [
@@ -237,8 +362,11 @@ const build = (lang: 'en' | 'ar') => ({
   areas: areas.map((a) => ({ value: a.value, label: lang === 'ar' ? a.ar : a.value })),
   propertyTypes: propertyTypes.map((p) => ({ value: p.value, label: lang === 'ar' ? p.ar : p.value })),
   homeFaqs: homeFaqs[lang],
+  sectors: sectors.map((x): Sector => ({ slug: x.slug, services: x.services, ...x[lang] })),
 });
 
 export const content = { en: build('en'), ar: build('ar') };
 export const serviceSlugs = services.map((s) => s.slug);
 export const areaNamesEn = areas.map((a) => a.value);
+
+export const sectorSlugs = sectors.map((x) => x.slug);

@@ -1,0 +1,10 @@
+---
+import Sector from '../../views/Sector.astro';
+import { sectorSlugs } from '../../i18n/content';
+
+export function getStaticPaths() {
+  return sectorSlugs.map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params;
+---
+<Sector slug={slug!} />

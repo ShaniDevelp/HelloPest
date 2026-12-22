@@ -1,0 +1,288 @@
+// Commercial & corporate sector pages (/commercial/<slug>), bilingual.
+type SectorText = {
+  name: string; // card + menu label
+  short: string; // card text
+  h1: string;
+  title: string; // <title>
+  description: string; // meta description
+  lead: string;
+  pests: string[]; // common pests in this sector
+  approach: string[]; // our process, 4 steps
+  faqs: { q: string; a: string }[];
+};
+export type Sector = SectorText & { slug: string; services: string[] };
+
+export const sectors: { slug: string; services: string[]; en: SectorText; ar: SectorText }[] = [
+  {
+    slug: 'restaurant-pest-control',
+    services: ['cockroach-control', 'rodent-control', 'mosquito-control', 'disinfection-services'],
+    en: {
+      name: 'Restaurants & cafés',
+      short: 'Kitchen-safe gel and bait treatments, scheduled around your service hours.',
+      h1: 'Restaurant pest control in Dubai.',
+      title: 'Restaurant & Café Pest Control in Dubai | Kitchens',
+      description: 'Pest control for restaurants, cafés, cloud kitchens and bakeries in Dubai. Kitchen-safe treatments, monthly contracts, service reports and 24/7 emergency visits.',
+      lead: 'Restaurants, cafés, cloud kitchens and bakeries. Kitchen-safe treatments scheduled around your service, with a written report after every visit.',
+      pests: ['German cockroaches in kitchens and drains', 'Rats and mice in stores and waste areas', 'Flies around food prep and bins', 'Stored-product pests in dry stores', 'Ants on counters and in sugar'],
+      approach: ['Site survey of kitchen, stores, drains and waste area', 'Gel bait, monitoring traps and targeted treatment', 'Rodent stations and fly control fitted', 'Monthly visits with a written report'],
+      faqs: [
+        { q: 'Do we have to close the kitchen for treatment?', a: 'No. We treat before opening, after closing or on your quietest day, using kitchen-safe gels and baits.' },
+        { q: 'Do you give a report after each visit?', a: 'Yes. You get a written service report after every visit, useful for your records and food-safety audits.' },
+        { q: 'Can you come urgently before an inspection?', a: 'Yes. Our team is ready 24/7 for emergency visits.' },
+      ],
+    },
+    ar: {
+      name: 'المطاعم والمقاهي',
+      short: 'علاجات بالجل والطُعوم آمنة للمطابخ، بمواعيد تناسب ساعات العمل.',
+      h1: 'مكافحة الحشرات للمطاعم في دبي.',
+      title: 'مكافحة الحشرات للمطاعم والمقاهي في دبي | المطابخ',
+      description: 'مكافحة الحشرات للمطاعم والمقاهي والمطابخ السحابية والمخابز في دبي. علاجات آمنة للمطابخ وعقود شهرية وتقارير خدمة وزيارات طارئة على مدار الساعة.',
+      lead: 'المطاعم والمقاهي والمطابخ السحابية والمخابز. علاجات آمنة للمطابخ بمواعيد تناسب عملك، مع تقرير مكتوب بعد كل زيارة.',
+      pests: ['الصراصير الألمانية في المطابخ والمصارف', 'الجرذان والفئران في المخازن ومناطق النفايات', 'الذباب حول تحضير الطعام والحاويات', 'آفات المخزون في المخازن الجافة', 'النمل على الأسطح وفي السكر'],
+      approach: ['معاينة المطبخ والمخازن والمصارف ومنطقة النفايات', 'طُعم جل ومصائد مراقبة وعلاج موجّه', 'تركيب محطات القوارض ومكافحة الذباب', 'زيارات شهرية مع تقرير مكتوب'],
+      faqs: [
+        { q: 'هل يجب إغلاق المطبخ أثناء العلاج؟', a: 'لا. نعالج قبل الافتتاح أو بعد الإغلاق أو في أهدأ أيامك، باستخدام جل وطُعوم آمنة للمطابخ.' },
+        { q: 'هل تقدمون تقريراً بعد كل زيارة؟', a: 'نعم. تحصل على تقرير خدمة مكتوب بعد كل زيارة، مفيد لسجلاتك وعمليات تدقيق سلامة الغذاء.' },
+        { q: 'هل يمكنكم الحضور بشكل عاجل قبل التفتيش؟', a: 'نعم. فريقنا جاهز على مدار الساعة للزيارات الطارئة.' },
+      ],
+    },
+  },
+  {
+    slug: 'hotel-pest-control',
+    services: ['bed-bug-treatment', 'cockroach-control', 'rodent-control', 'disinfection-services'],
+    en: {
+      name: 'Hotels & holiday homes',
+      short: 'Discreet room-by-room treatment that guests never notice.',
+      h1: 'Hotel pest control in Dubai.',
+      title: 'Hotel & Holiday Home Pest Control in Dubai | Bed Bugs',
+      description: 'Discreet pest control for hotels, serviced apartments and holiday homes in Dubai. Bed bug treatment, room turnaround, contracts and 24/7 emergency response.',
+      lead: 'Hotels, serviced apartments and holiday homes. Discreet room-by-room treatment and fast turnaround so rooms go back on sale quickly.',
+      pests: ['Bed bugs in rooms and furniture', 'Cockroaches in kitchens and service areas', 'Rodents in back-of-house and stores', 'Mosquitoes around pools and gardens', 'Pigeons on balconies and rooftops'],
+      approach: ['Inspection of affected and neighbouring rooms', 'Discreet treatment through service entrances', 'Room-by-room follow-up to confirm clearance', 'Scheduled contract with a written report'],
+      faqs: [
+        { q: 'How quickly can a room go back into use?', a: 'Most rooms are ready again the same or next day, depending on the treatment.' },
+        { q: 'Will guests see your team?', a: 'We work in plain, uniformed teams through service areas and at quiet times.' },
+        { q: 'Do you handle holiday homes between guests?', a: 'Yes. We can treat between check-out and check-in on short notice.' },
+      ],
+    },
+    ar: {
+      name: 'الفنادق وبيوت العطلات',
+      short: 'علاج هادئ غرفة بغرفة دون أن يلاحظ الضيوف.',
+      h1: 'مكافحة الحشرات للفنادق في دبي.',
+      title: 'مكافحة الحشرات للفنادق وبيوت العطلات في دبي | بق الفراش',
+      description: 'مكافحة حشرات هادئة للفنادق والشقق الفندقية وبيوت العطلات في دبي. علاج بق الفراش وتجهيز سريع للغرف وعقود واستجابة طارئة على مدار الساعة.',
+      lead: 'الفنادق والشقق الفندقية وبيوت العطلات. علاج هادئ غرفة بغرفة وتجهيز سريع لتعود الغرف للحجز بسرعة.',
+      pests: ['بق الفراش في الغرف والأثاث', 'الصراصير في المطابخ ومناطق الخدمة', 'القوارض في المناطق الخلفية والمخازن', 'البعوض حول المسابح والحدائق', 'الحمام على الشرفات والأسطح'],
+      approach: ['فحص الغرف المصابة والمجاورة لها', 'علاج هادئ عبر مداخل الخدمة', 'متابعة غرفة بغرفة للتأكد من القضاء على الحشرات', 'عقد دوري مع تقرير مكتوب'],
+      faqs: [
+        { q: 'متى يمكن استخدام الغرفة مجدداً؟', a: 'تكون معظم الغرف جاهزة في نفس اليوم أو اليوم التالي حسب نوع العلاج.' },
+        { q: 'هل سيرى الضيوف فريقكم؟', a: 'نعمل بفرق بزي رسمي بسيط عبر مناطق الخدمة وفي الأوقات الهادئة.' },
+        { q: 'هل تعالجون بيوت العطلات بين الضيوف؟', a: 'نعم. يمكننا العلاج بين المغادرة والوصول وبإشعار قصير.' },
+      ],
+    },
+  },
+  {
+    slug: 'office-pest-control',
+    services: ['cockroach-control', 'rodent-control', 'ant-control', 'disinfection-services'],
+    en: {
+      name: 'Offices & co-working',
+      short: 'After-hours visits so your team is never disrupted.',
+      h1: 'Office pest control in Dubai.',
+      title: 'Office Pest Control & Disinfection in Dubai | After-Hours',
+      description: 'Pest control and disinfection for offices and co-working spaces in Dubai. After-hours visits, monthly or quarterly contracts and written reports.',
+      lead: 'Offices, co-working spaces and business centres. After-hours and weekend visits, so work carries on as normal.',
+      pests: ['Cockroaches in pantries and washrooms', 'Ants around desks and kitchens', 'Rodents in ceilings and server rooms', 'Germs on shared desks and touchpoints'],
+      approach: ['Survey of pantries, washrooms, ceilings and stores', 'After-hours treatment and monitoring traps', 'Disinfection of shared spaces on request', 'Monthly or quarterly visits with a report'],
+      faqs: [
+        { q: 'Can you come after office hours?', a: 'Yes. We regularly treat offices in the evening and at weekends.' },
+        { q: 'Do staff need to stay away the next day?', a: 'No. Treatments are low-odour and the office is ready by the next morning.' },
+        { q: 'Can you include disinfection in the contract?', a: 'Yes. Disinfection of desks, meeting rooms and touchpoints can be added to any visit.' },
+      ],
+    },
+    ar: {
+      name: 'المكاتب ومساحات العمل المشتركة',
+      short: 'زيارات بعد ساعات الدوام حتى لا يتعطل فريقك.',
+      h1: 'مكافحة الحشرات للمكاتب في دبي.',
+      title: 'مكافحة الحشرات وتعقيم المكاتب في دبي | بعد ساعات الدوام',
+      description: 'مكافحة الحشرات والتعقيم للمكاتب ومساحات العمل المشتركة في دبي. زيارات بعد الدوام وعقود شهرية أو ربع سنوية وتقارير مكتوبة.',
+      lead: 'المكاتب ومساحات العمل المشتركة ومراكز الأعمال. زيارات بعد الدوام وفي عطلات نهاية الأسبوع ليستمر العمل كالمعتاد.',
+      pests: ['الصراصير في غرف الشاي والحمامات', 'النمل حول المكاتب والمطابخ', 'القوارض في الأسقف وغرف الخوادم', 'الجراثيم على المكاتب المشتركة وأماكن اللمس'],
+      approach: ['معاينة غرف الشاي والحمامات والأسقف والمخازن', 'علاج بعد الدوام ومصائد مراقبة', 'تعقيم المساحات المشتركة عند الطلب', 'زيارات شهرية أو ربع سنوية مع تقرير'],
+      faqs: [
+        { q: 'هل يمكنكم الحضور بعد ساعات الدوام؟', a: 'نعم. نعالج المكاتب بانتظام في المساء وعطلات نهاية الأسبوع.' },
+        { q: 'هل يجب أن يبتعد الموظفون في اليوم التالي؟', a: 'لا. العلاجات قليلة الرائحة ويكون المكتب جاهزاً صباح اليوم التالي.' },
+        { q: 'هل يمكن إضافة التعقيم إلى العقد؟', a: 'نعم. يمكن إضافة تعقيم المكاتب وغرف الاجتماعات وأماكن اللمس إلى أي زيارة.' },
+      ],
+    },
+  },
+  {
+    slug: 'warehouse-pest-control',
+    services: ['rodent-control', 'termite-control', 'bird-control', 'cockroach-control'],
+    en: {
+      name: 'Warehouses & industrial',
+      short: 'Rodent and stored-product pest control with monitoring stations.',
+      h1: 'Warehouse & industrial pest control in Dubai.',
+      title: 'Warehouse & Industrial Pest Control in Dubai | Rodents',
+      description: 'Commercial and industrial pest control for warehouses, factories and logistics sites in Dubai. Rodent stations, bird proofing, termite control and service reports.',
+      lead: 'Warehouses, factories, logistics and food-storage sites. Rodent monitoring, bird proofing and stored-product pest control that protects your stock.',
+      pests: ['Rats and mice around loading bays and racking', 'Stored-product insects in goods and packaging', 'Pigeons nesting in roofs and canopies', 'Termites in pallets and timber', 'Cockroaches in staff areas'],
+      approach: ['Site survey with a map of risk areas', 'Numbered rodent stations inside and around the site', 'Bird proofing and stored-product treatment', 'Scheduled visits with trend reports'],
+      faqs: [
+        { q: 'Do you map the bait stations?', a: 'Yes. Every station is numbered and marked on a site plan, and checked on each visit.' },
+        { q: 'Can you treat without stopping operations?', a: 'Yes. We plan visits around shifts and loading times.' },
+        { q: 'Do you handle large sites?', a: 'Yes. We size the team and visit frequency to the site.' },
+      ],
+    },
+    ar: {
+      name: 'المستودعات والمنشآت الصناعية',
+      short: 'مكافحة القوارض وآفات المخزون مع محطات مراقبة.',
+      h1: 'مكافحة الحشرات للمستودعات والمنشآت الصناعية في دبي.',
+      title: 'مكافحة الحشرات للمستودعات والمصانع في دبي | القوارض',
+      description: 'مكافحة الحشرات التجارية والصناعية للمستودعات والمصانع ومواقع الخدمات اللوجستية في دبي. محطات القوارض والوقاية من الطيور ومكافحة النمل الأبيض وتقارير الخدمة.',
+      lead: 'المستودعات والمصانع ومواقع الخدمات اللوجستية وتخزين الأغذية. مراقبة القوارض والوقاية من الطيور ومكافحة آفات المخزون لحماية بضائعك.',
+      pests: ['الجرذان والفئران حول أرصفة التحميل والرفوف', 'حشرات المخزون في البضائع والتغليف', 'الحمام الذي يعشش في الأسقف والمظلات', 'النمل الأبيض في الطبليات والأخشاب', 'الصراصير في مناطق الموظفين'],
+      approach: ['معاينة الموقع مع خريطة لمناطق الخطر', 'محطات قوارض مرقّمة داخل الموقع وحوله', 'الوقاية من الطيور وعلاج آفات المخزون', 'زيارات دورية مع تقارير متابعة'],
+      faqs: [
+        { q: 'هل ترسمون خريطة لمحطات الطُعوم؟', a: 'نعم. كل محطة مرقّمة ومحددة على مخطط الموقع، ويتم فحصها في كل زيارة.' },
+        { q: 'هل يمكنكم العلاج دون إيقاف العمل؟', a: 'نعم. نخطط الزيارات حسب الورديات وأوقات التحميل.' },
+        { q: 'هل تتعاملون مع المواقع الكبيرة؟', a: 'نعم. نحدد حجم الفريق وعدد الزيارات حسب الموقع.' },
+      ],
+    },
+  },
+  {
+    slug: 'clinic-pest-control',
+    services: ['disinfection-services', 'cockroach-control', 'ant-control', 'rodent-control'],
+    en: {
+      name: 'Clinics & healthcare',
+      short: 'Low-toxicity products and strict hygiene procedures.',
+      h1: 'Pest control for clinics in Dubai.',
+      title: 'Clinic & Healthcare Pest Control in Dubai | Disinfection',
+      description: 'Pest control and disinfection for clinics, pharmacies, labs and healthcare facilities in Dubai. Low-toxicity products, strict hygiene and scheduled contracts.',
+      lead: 'Clinics, dental practices, pharmacies and labs. Low-toxicity products, strict hygiene procedures and professional disinfection and sterilisation.',
+      pests: ['Cockroaches in drains and utility rooms', 'Ants near sinks and treatment rooms', 'Rodents in ceilings and stores', 'Germs on surfaces and waiting areas'],
+      approach: ['Survey of treatment rooms, stores and drains', 'Low-toxicity, targeted treatment only', 'Disinfection and sterilisation of surfaces', 'Scheduled visits with a written report'],
+      faqs: [
+        { q: 'Which products do you use in clinics?', a: 'Low-toxicity, targeted products like gels and baits, kept away from patient areas.' },
+        { q: 'Can you disinfect the clinic as well?', a: 'Yes. We provide professional disinfection and sterilisation services alongside pest control.' },
+        { q: 'When do you visit?', a: 'Outside clinic hours, so patients are never affected.' },
+      ],
+    },
+    ar: {
+      name: 'العيادات والمنشآت الصحية',
+      short: 'منتجات منخفضة السمية وإجراءات نظافة صارمة.',
+      h1: 'مكافحة الحشرات للعيادات في دبي.',
+      title: 'مكافحة الحشرات للعيادات والمنشآت الصحية في دبي | التعقيم',
+      description: 'مكافحة الحشرات والتعقيم للعيادات والصيدليات والمختبرات والمنشآت الصحية في دبي. منتجات منخفضة السمية ونظافة صارمة وعقود دورية.',
+      lead: 'العيادات وعيادات الأسنان والصيدليات والمختبرات. منتجات منخفضة السمية وإجراءات نظافة صارمة وتطهير وتعقيم احترافي.',
+      pests: ['الصراصير في المصارف وغرف الخدمات', 'النمل قرب المغاسل وغرف العلاج', 'القوارض في الأسقف والمخازن', 'الجراثيم على الأسطح ومناطق الانتظار'],
+      approach: ['معاينة غرف العلاج والمخازن والمصارف', 'علاج موجّه ومنخفض السمية فقط', 'تطهير وتعقيم الأسطح', 'زيارات دورية مع تقرير مكتوب'],
+      faqs: [
+        { q: 'ما المنتجات التي تستخدمونها في العيادات؟', a: 'منتجات موجّهة منخفضة السمية مثل الجل والطُعوم، بعيداً عن مناطق المرضى.' },
+        { q: 'هل يمكنكم تعقيم العيادة أيضاً؟', a: 'نعم. نقدم خدمات التطهير والتعقيم الاحترافية إلى جانب مكافحة الحشرات.' },
+        { q: 'متى تكون الزيارات؟', a: 'خارج ساعات عمل العيادة حتى لا يتأثر المرضى.' },
+      ],
+    },
+  },
+  {
+    slug: 'school-pest-control',
+    services: ['cockroach-control', 'mosquito-control', 'snake-scorpion-control', 'disinfection-services'],
+    en: {
+      name: 'Schools & nurseries',
+      short: 'Child-safe treatments scheduled outside school hours.',
+      h1: 'Pest control for schools in Dubai.',
+      title: 'School & Nursery Pest Control in Dubai | Child-Safe',
+      description: 'Child-safe pest control and disinfection for schools, nurseries and universities in Dubai. Treatments outside school hours, contracts and written reports.',
+      lead: 'Schools, nurseries and universities. Child-safe treatments outside school hours and during holidays, with clear re-entry times.',
+      pests: ['Cockroaches in canteens and washrooms', 'Mosquitoes around playgrounds and gardens', 'Ants in classrooms and lunch areas', 'Scorpions and snakes near open grounds', 'Germs on desks and shared equipment'],
+      approach: ['Survey of canteens, classrooms and grounds', 'Child-safe products, applied after hours', 'Mosquito and grounds treatment', 'Term-by-term schedule with reports'],
+      faqs: [
+        { q: 'Are the treatments safe for children?', a: 'Yes. We use low-toxicity products, treat after hours and give clear re-entry times.' },
+        { q: 'Can you work during school holidays?', a: 'Yes. Holidays are the best time for deep treatments and disinfection.' },
+        { q: 'Do you treat playgrounds and gardens?', a: 'Yes. We treat outdoor areas for mosquitoes, ants and scorpions.' },
+      ],
+    },
+    ar: {
+      name: 'المدارس والحضانات',
+      short: 'علاجات آمنة للأطفال خارج ساعات الدراسة.',
+      h1: 'مكافحة الحشرات للمدارس في دبي.',
+      title: 'مكافحة الحشرات للمدارس والحضانات في دبي | آمنة للأطفال',
+      description: 'مكافحة حشرات وتعقيم آمن للأطفال في المدارس والحضانات والجامعات في دبي. علاجات خارج ساعات الدراسة وعقود وتقارير مكتوبة.',
+      lead: 'المدارس والحضانات والجامعات. علاجات آمنة للأطفال خارج ساعات الدراسة وفي العطلات، مع مواعيد عودة واضحة.',
+      pests: ['الصراصير في المقاصف والحمامات', 'البعوض حول الملاعب والحدائق', 'النمل في الفصول ومناطق الغداء', 'العقارب والثعابين قرب الساحات المفتوحة', 'الجراثيم على المقاعد والأدوات المشتركة'],
+      approach: ['معاينة المقاصف والفصول والساحات', 'منتجات آمنة للأطفال تُطبّق بعد الدوام', 'علاج البعوض والساحات الخارجية', 'جدول لكل فصل دراسي مع تقارير'],
+      faqs: [
+        { q: 'هل العلاجات آمنة للأطفال؟', a: 'نعم. نستخدم منتجات منخفضة السمية ونعالج بعد الدوام ونحدد مواعيد عودة واضحة.' },
+        { q: 'هل يمكنكم العمل في العطلات المدرسية؟', a: 'نعم. العطلات هي أفضل وقت للعلاجات المكثفة والتعقيم.' },
+        { q: 'هل تعالجون الملاعب والحدائق؟', a: 'نعم. نعالج المناطق الخارجية من البعوض والنمل والعقارب.' },
+      ],
+    },
+  },
+  {
+    slug: 'retail-pest-control',
+    services: ['cockroach-control', 'rodent-control', 'bird-control', 'ant-control'],
+    en: {
+      name: 'Retail & malls',
+      short: 'Fast, discreet treatment that keeps shop floors open.',
+      h1: 'Pest control for shops and malls in Dubai.',
+      title: 'Retail, Supermarket & Mall Pest Control in Dubai',
+      description: 'Pest control for shops, supermarkets, food courts and malls in Dubai. Discreet treatment outside trading hours, contracts and 24/7 emergency response.',
+      lead: 'Shops, supermarkets, food courts and malls. Discreet treatment outside trading hours, so customers never see a thing.',
+      pests: ['Cockroaches in food courts and stores', 'Rodents in stockrooms and service corridors', 'Pigeons at entrances and car parks', 'Ants and flies near food displays'],
+      approach: ['Survey of shop floor, stockroom and service areas', 'Treatment before opening or after closing', 'Rodent stations and bird proofing', 'Regular visits with a written report'],
+      faqs: [
+        { q: 'Do you treat outside trading hours?', a: 'Yes. Most retail visits are early morning or after closing.' },
+        { q: 'Can you cover several branches?', a: 'Yes. One contract can cover all your branches in Dubai.' },
+        { q: 'What if a customer sees a pest?', a: 'Call or WhatsApp us. Our team is ready 24/7 for emergency visits.' },
+      ],
+    },
+    ar: {
+      name: 'المحلات ومراكز التسوق',
+      short: 'علاج سريع وهادئ يُبقي المحل مفتوحاً.',
+      h1: 'مكافحة الحشرات للمحلات ومراكز التسوق في دبي.',
+      title: 'مكافحة الحشرات للمحلات والسوبرماركت ومراكز التسوق في دبي',
+      description: 'مكافحة الحشرات للمحلات والسوبرماركت وساحات الطعام ومراكز التسوق في دبي. علاج هادئ خارج ساعات العمل وعقود واستجابة طارئة على مدار الساعة.',
+      lead: 'المحلات والسوبرماركت وساحات الطعام ومراكز التسوق. علاج هادئ خارج ساعات العمل فلا يرى العملاء شيئاً.',
+      pests: ['الصراصير في ساحات الطعام والمخازن', 'القوارض في المستودعات وممرات الخدمة', 'الحمام عند المداخل ومواقف السيارات', 'النمل والذباب قرب عروض الأطعمة'],
+      approach: ['معاينة صالة البيع والمخزن ومناطق الخدمة', 'العلاج قبل الافتتاح أو بعد الإغلاق', 'محطات القوارض والوقاية من الطيور', 'زيارات منتظمة مع تقرير مكتوب'],
+      faqs: [
+        { q: 'هل تعالجون خارج ساعات العمل؟', a: 'نعم. معظم زيارات المحلات تكون في الصباح الباكر أو بعد الإغلاق.' },
+        { q: 'هل يمكنكم تغطية عدة فروع؟', a: 'نعم. عقد واحد يمكن أن يغطي جميع فروعك في دبي.' },
+        { q: 'ماذا لو رأى أحد العملاء حشرة؟', a: 'اتصل بنا أو راسلنا على واتساب. فريقنا جاهز على مدار الساعة للزيارات الطارئة.' },
+      ],
+    },
+  },
+  {
+    slug: 'building-pest-control',
+    services: ['cockroach-control', 'bed-bug-treatment', 'bird-control', 'termite-control'],
+    en: {
+      name: 'Buildings & facility management',
+      short: 'Whole-building programmes for landlords and FM companies.',
+      h1: 'Pest control for buildings in Dubai.',
+      title: 'Building & Facility Management Pest Control in Dubai',
+      description: 'Whole-building pest control for landlords, owners associations and facility management companies in Dubai. Common areas, units, bird proofing and annual contracts.',
+      lead: 'Residential towers, compounds and commercial buildings. Whole-building programmes for landlords, owners associations and FM companies.',
+      pests: ['Cockroaches moving between units through shafts', 'Bed bugs spreading between apartments', 'Pigeons on facades, balconies and rooftops', 'Rodents in basements and garbage rooms', 'Termites in villa compounds'],
+      approach: ['Survey of common areas, shafts, basements and garbage rooms', 'Block-by-block treatment so pests can\'t move units', 'Bird proofing and rooftop treatment', 'Annual contract with reports for management'],
+      faqs: [
+        { q: 'Why treat the whole building?', a: 'Cockroaches and bed bugs move through shafts and walls. Treating one unit alone often fails, so we treat blocks together.' },
+        { q: 'Can tenants book units through you?', a: 'Yes. We can schedule unit visits directly with tenants on behalf of management.' },
+        { q: 'Do you offer annual contracts?', a: 'Yes. Annual contracts with scheduled visits and reports for the building manager.' },
+      ],
+    },
+    ar: {
+      name: 'المباني وإدارة المرافق',
+      short: 'برامج للمبنى بالكامل للملاك وشركات إدارة المرافق.',
+      h1: 'مكافحة الحشرات للمباني في دبي.',
+      title: 'مكافحة الحشرات للمباني وشركات إدارة المرافق في دبي',
+      description: 'مكافحة الحشرات للمبنى بالكامل للملاك وجمعيات الملاك وشركات إدارة المرافق في دبي. المناطق المشتركة والوحدات والوقاية من الطيور وعقود سنوية.',
+      lead: 'الأبراج السكنية والمجمعات والمباني التجارية. برامج للمبنى بالكامل للملاك وجمعيات الملاك وشركات إدارة المرافق.',
+      pests: ['الصراصير التي تنتقل بين الوحدات عبر الفتحات', 'بق الفراش الذي ينتشر بين الشقق', 'الحمام على الواجهات والشرفات والأسطح', 'القوارض في الأقبية وغرف النفايات', 'النمل الأبيض في مجمعات الفلل'],
+      approach: ['معاينة المناطق المشتركة والفتحات والأقبية وغرف النفايات', 'علاج على مستوى الكتلة كي لا تنتقل الحشرات بين الوحدات', 'الوقاية من الطيور وعلاج الأسطح', 'عقد سنوي مع تقارير للإدارة'],
+      faqs: [
+        { q: 'لماذا نعالج المبنى بالكامل؟', a: 'تنتقل الصراصير وبق الفراش عبر الفتحات والجدران. علاج وحدة واحدة غالباً لا يكفي، لذلك نعالج الكتل معاً.' },
+        { q: 'هل يمكن للمستأجرين حجز وحداتهم عن طريقكم؟', a: 'نعم. يمكننا تنسيق زيارات الوحدات مباشرة مع المستأجرين نيابةً عن الإدارة.' },
+        { q: 'هل تقدمون عقوداً سنوية؟', a: 'نعم. عقود سنوية بزيارات مجدولة وتقارير لمدير المبنى.' },
+      ],
+    },
+  },
+];
